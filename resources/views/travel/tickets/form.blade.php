@@ -1,0 +1,17 @@
+@extends('travel.partials.item-form')
+
+@section('item-fields')
+    @include('partials.field', ['name' => 'travel_request_id', 'label' => 'Travel Request', 'type' => 'select', 'options' => $travelRequests, 'value' => $item->travel_request_id, 'required' => true, 'col' => 'col-md-8'])
+    @include('partials.field', ['name' => 'vendor_id', 'label' => 'Travel Agent', 'type' => 'select', 'options' => $agents, 'value' => $item->vendor_id, 'col' => 'col-md-4'])
+    @include('partials.field', ['name' => 'transport_type', 'label' => __('Jenis'), 'type' => 'select', 'options' => \App\Support\Options::get('transport_type'), 'value' => $item->transport_type, 'required' => true, 'col' => 'col-md-3'])
+    @include('partials.field', ['name' => 'carrier', 'label' => __('Maskapai / Operator'), 'value' => $item->carrier, 'required' => true, 'col' => 'col-md-3', 'placeholder' => __('mis. Garuda Indonesia')])
+    @include('partials.field', ['name' => 'flight_number', 'label' => __('No. Penerbangan'), 'value' => $item->flight_number, 'col' => 'col-md-3'])
+    @include('partials.field', ['name' => 'booking_code', 'label' => __('Kode Booking (PNR)'), 'value' => $item->booking_code, 'col' => 'col-md-3'])
+    @include('partials.field', ['name' => 'departure_place', 'label' => __('Berangkat Dari'), 'value' => $item->departure_place, 'required' => true, 'col' => 'col-md-6'])
+    @include('partials.field', ['name' => 'arrival_place', 'label' => __('Tiba Di'), 'value' => $item->arrival_place, 'required' => true, 'col' => 'col-md-6'])
+    @include('partials.field', ['name' => 'departure_at', 'label' => __('Jadwal Berangkat'), 'type' => 'datetime-local', 'value' => $item->departure_at, 'required' => true, 'col' => 'col-md-6'])
+    @include('partials.field', ['name' => 'arrival_at', 'label' => __('Jadwal Tiba'), 'type' => 'datetime-local', 'value' => $item->arrival_at, 'col' => 'col-md-6'])
+    @include('partials.field', ['name' => 'currency_id', 'label' => __('Mata Uang'), 'type' => 'select', 'options' => $currencies, 'value' => $item->currency_id, 'required' => true, 'col' => 'col-md-3'])
+    @include('partials.field', ['name' => 'price', 'label' => __('Harga'), 'type' => 'number', 'step' => '0.01', 'value' => $item->price, 'required' => true, 'col' => 'col-md-3'])
+    @include('partials.field', ['name' => 'file', 'label' => __('File E-Ticket'), 'type' => 'file', 'fileUrl' => $item->file_url, 'col' => 'col-md-6'])
+@endsection
