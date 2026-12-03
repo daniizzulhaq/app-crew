@@ -41,7 +41,7 @@
                 @forelse ($items as $w)
                     @php $cur = $w->currency->code; @endphp
                     <tr class="{{ $w->is_active ? '' : 'text-muted' }}">
-                        <td class="fw-medium">{{ $w->rank->code }} <span class="small text-muted d-block fw-normal">{{ $w->rank->name }}</span></td>
+                        <td class="fw-medium">{{ $w->rank->code }} <span class="small text-muted d-block fw-normal">{{ \App\Support\Options::translateValue($w->rank->name) }}</span></td>
                         <td>{{ $w->principal?->name ?? 'Umum' }}</td>
                         <td>{{ $w->vesselType?->name ?? __('Semua') }}</td>
                         <td class="text-end">{{ money($w->basic_wage, $cur) }}</td>

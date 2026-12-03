@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\Auditable;
+use App\Support\ApplicantExperience;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -23,12 +24,12 @@ class Applicant extends Model
 
     protected $fillable = [
         'full_name', 'email', 'phone', 'birth_date', 'birth_place', 'applied_rank_id', 'nationality_id',
-        'address', 'experience_summary', 'cv_path', 'applied_at', 'status', 'interview_at', 'notes', 'crew_id',
+        'address', 'experience_summary', 'experience_entries', 'cv_path', 'applied_at', 'status', 'interview_at', 'notes', 'crew_id',
     ];
 
     protected function casts(): array
     {
-        return ['birth_date' => 'date', 'applied_at' => 'date', 'interview_at' => 'datetime'];
+        return ['birth_date' => 'date', 'applied_at' => 'date', 'interview_at' => 'datetime', 'experience_entries' => 'array'];
     }
 
     public function appliedRank(): BelongsTo
@@ -59,5 +60,17 @@ class Applicant extends Model
     public function getCvUrlAttribute(): ?string
     {
         return $this->cv_path ? route('files.show', ['type' => 'applicants', 'id' => $this->id]) : null;
+    }
+
+    public function getExperienceTextAttribute(): string
+    {
+        $lines = array_filter([$this->experience_summary]);
+        foreach ($this->experience_entries ?? [] as $entry) {
+            $lines[] = implode(' | ', array_map(
+                fn ($key) => $entry[$key] ?? '—', array_keys(ApplicantExperience::COLUMNS)
+            ));
+        }
+
+        return implode("\n", $lines);
     }
 }

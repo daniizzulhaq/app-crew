@@ -31,7 +31,7 @@
                 @forelse ($items as $s)
                     <tr>
                         <td><a href="{{ route('crew.crews.show', [$s->crew_id, 'tab' => 'sea-services']) }}" class="text-decoration-none">{{ $s->crew->full_name }}</a></td>
-                        <td>{{ $s->vessel_name }} <span class="small text-muted d-block">{{ $s->vesselType?->name }}</span></td>
+                        <td>{{ $s->vessel_name }} <span class="small text-muted d-block">{{ \App\Support\Options::translateValue($s->vesselType?->name) }}</span></td>
                         <td>{{ $s->company_name }}</td>
                         <td>{{ $s->rank?->code }}</td>
                         <td>{{ fdate($s->sign_on_date) }}</td>

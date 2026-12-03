@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Manning Scale '.$vessel->name)
+@section('title', __('Manning Scale').' '.$vessel->name)
 
 @section('content')
     @include('layouts.partials.page-header', [
@@ -49,7 +49,7 @@
                         <div class="card-header">{{ __('Salin dari Kapal Lain') }}</div>
                         <div class="card-body">
                             <select name="copy_from" class="form-select form-select-sm mb-2" required>
-                                @foreach ($others as $id => $name)<option value="{{ $id }}">{{ $name }}</option>@endforeach
+                                @foreach ($others as $id => $name)<option value="{{ $id }}">{{ \App\Support\Options::translateValue($name) }}</option>@endforeach
                             </select>
                             <button class="btn btn-sm btn-outline-secondary w-100"><i class="bi bi-copy me-1"></i>{{ __('Salin Manning Scale') }}</button>
                         </div>

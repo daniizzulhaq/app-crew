@@ -5,7 +5,7 @@
         <i class="bi bi-list fs-5"></i>
     </button>
 
-    <div class="topbar-context d-none d-xl-flex"><i class="bi bi-grid-1x2"></i><span>{{ __('Ruang kerja') }}<strong>@yield('title', 'Dashboard')</strong></span></div>
+    <div class="topbar-context d-none d-xl-flex"><i class="bi bi-grid-1x2"></i><span>{{ __('Ruang kerja') }}<strong>{{ __($__env->yieldContent('title', __('Dashboard'))) }}</strong></span></div>
 
     {{-- Pencarian cepat crew & kapal --}}
     <form class="quick-search" action="{{ route('crew.crews.index') }}" method="GET" role="search" autocomplete="off" data-quick-search>

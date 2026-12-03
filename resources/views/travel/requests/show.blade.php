@@ -11,7 +11,7 @@
 @endsection
 
 @section('content')
-    @include('layouts.partials.page-header', ['title' => 'Travel Request '.$tr->request_no, 'breadcrumbs' => ['Travel Ticketing' => null, 'Travel Request' => route('travel.requests.index'), $tr->request_no => null]])
+    @include('layouts.partials.page-header', ['title' => __('Travel Request').' '.$tr->request_no, 'breadcrumbs' => ['Travel Ticketing' => null, 'Travel Request' => route('travel.requests.index'), $tr->request_no => null]])
 
     <div class="row g-4">
         <div class="col-lg-4">

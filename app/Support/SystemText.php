@@ -15,9 +15,17 @@ class SystemText
         $locale = app()->getLocale();
         $catalog = $translator->getLoader()->load('en', '*', '*');
         $messages = $locale === 'en' ? $catalog : array_flip($catalog);
+        if ($locale === 'en') {
+            // Pesan yang tersimpan juga dapat memakai terjemahan Indonesia terbaru.
+            foreach ($translator->getLoader()->load('id', '*', '*') as $source => $translation) {
+                if (isset($catalog[$source])) {
+                    $messages[$translation] = $catalog[$source];
+                }
+            }
+        }
 
         if (isset($messages[$message])) {
-            return $messages[$message];
+            return __($messages[$message]);
         }
 
         foreach ($messages as $source => $target) {
@@ -34,13 +42,13 @@ class SystemText
                 $replacements = [];
                 foreach ($parameters[0] as $i => $parameter) {
                     $value = $matches[$i + 1];
-                    $replacements[$parameter] = $messages[$value] ?? $value;
+                    $replacements[$parameter] = Options::translateValue($messages[$value] ?? $value);
                 }
 
-                return strtr($target, $replacements);
+                return strtr(__($target), $replacements);
             }
         }
 
-        return $message;
+        return Options::translateValue($message);
     }
 }

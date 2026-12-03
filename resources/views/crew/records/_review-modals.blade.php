@@ -20,7 +20,7 @@
                     </form>
                     @if (($reviews[$item->id] ?? collect())->isNotEmpty())
                         <details class="mt-4 small"><summary>{{ __('Riwayat pemeriksaan') }}</summary>
-                            @foreach ($reviews[$item->id] as $review)<div class="border-top mt-2 pt-2"><strong>{{ $review->status === 'verified' ? __('Terverifikasi') : __('Ditolak') }}</strong> · {{ $review->reviewer?->name ?? __('Pengguna dihapus') }}<span class="text-muted d-block">{{ $review->created_at->format('d M Y H:i') }}</span><p class="mb-1">{{ $review->notes }}</p></div>@endforeach
+                            @foreach ($reviews[$item->id] as $review)<div class="border-top mt-2 pt-2"><strong>{{ $review->status === 'verified' ? __('Terverifikasi') : __('Ditolak') }}</strong> · {{ $review->reviewer?->name ?? __('Pengguna dihapus') }}<span class="text-muted d-block">{{ $review->created_at->translatedFormat('d M Y H:i') }}</span><p class="mb-1">{{ $review->notes }}</p></div>@endforeach
                         </details>
                     @endif
                 </div>

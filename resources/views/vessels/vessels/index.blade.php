@@ -18,7 +18,7 @@
                 <div class="col-6 col-md-3">
                     <select name="vessel_type_id" class="form-select form-select-sm">
                         <option value="">{{ __('Semua jenis kapal') }}</option>
-                        @foreach ($vesselTypes as $id => $name)<option value="{{ $id }}" @selected(request('vessel_type_id') == $id)>{{ $name }}</option>@endforeach
+                        @foreach ($vesselTypes as $id => $name)<option value="{{ $id }}" @selected(request('vessel_type_id') == $id)>{{ \App\Support\Options::translateValue($name) }}</option>@endforeach
                     </select>
                 </div>
                 <div class="col-6 col-md-3">
@@ -46,7 +46,7 @@
                     <tr>
                         <td class="fw-medium"><a href="{{ route('vessels.vessels.show', $v) }}" class="text-decoration-none">{{ $v->name }}</a></td>
                         <td>{{ $v->imo_number }}</td>
-                        <td>{{ $v->vesselType?->name }}</td>
+                        <td>{{ \App\Support\Options::translateValue($v->vesselType?->name) }}</td>
                         <td>{{ $v->principal?->name }}</td>
                         <td>{{ $v->flag?->name ?? '—' }}</td>
                         <td class="text-end">{{ $v->gt ? number_format($v->gt) : '—' }}</td>

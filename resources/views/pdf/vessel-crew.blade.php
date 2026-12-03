@@ -20,7 +20,7 @@
                 <td class="center">{{ $i + 1 }}</td>
                 <td>{{ $a->crew->full_name }}</td>
                 <td>{{ $a->rank->code }}</td>
-                <td>{{ $a->crew->nationality?->nationality }}</td>
+                <td>{{ \App\Support\Options::translateValue($a->crew->nationality?->nationality) }}</td>
                 <td>{{ $a->crew->birth_date?->format('d/m/Y') }}</td>
                 <td>{{ $pp?->number }}</td><td>{{ $pp?->expiry_date?->format('d/m/Y') }}</td>
                 <td>{{ $sb?->number }}</td><td>{{ $sb?->expiry_date?->format('d/m/Y') }}</td>

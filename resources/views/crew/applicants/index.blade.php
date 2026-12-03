@@ -28,7 +28,7 @@
                 <div class="col-md-3">
                     <select name="rank_id" class="form-select form-select-sm">
                         <option value="">{{ __('Semua rank') }}</option>
-                        @foreach ($ranks as $id => $name)<option value="{{ $id }}" @selected(request('rank_id') == $id)>{{ $name }}</option>@endforeach
+                        @foreach ($ranks as $id => $name)<option value="{{ $id }}" @selected(request('rank_id') == $id)>{{ \App\Support\Options::translateValue($name) }}</option>@endforeach
                     </select>
                 </div>
                 <div class="col-auto"><button class="btn btn-sm btn-outline-primary"><i class="bi bi-funnel"></i></button></div>

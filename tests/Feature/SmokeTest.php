@@ -108,15 +108,8 @@ class SmokeTest extends TestCase
         }
     }
 
-    public function test_english_pages_have_no_missing_indonesian_translations(): void
+    protected function localizedPages(): array
     {
-        $missing = [];
-        app('translator')->handleMissingKeysUsing(function ($key) use (&$missing) {
-            $missing[$key] = true;
-
-            return $key;
-        });
-
         $admin = User::where('email', 'admin@crewing.test')->first();
         $vessel = Vessel::first();
         $crew = Crew::where('status', 'onboard')->first();
@@ -133,7 +126,20 @@ class SmokeTest extends TestCase
             $pages[] = route('fleet.crew', [$vessel, $crew, 'tab' => $tab]);
         }
 
-        foreach ($pages as $url) {
+        return $pages;
+    }
+
+    public function test_english_pages_have_no_missing_indonesian_translations(): void
+    {
+        $missing = [];
+        app('translator')->handleMissingKeysUsing(function ($key) use (&$missing) {
+            $missing[$key] = true;
+
+            return $key;
+        });
+        $admin = User::where('email', 'admin@crewing.test')->first();
+
+        foreach ($this->localizedPages() as $url) {
             $response = $this->actingAs($admin)->withSession(['locale' => 'en'])->get($url)
                 ->assertOk()->assertSee('<html lang="en">', false);
             if ($url === route('system.users.create')) {
@@ -149,6 +155,26 @@ class SmokeTest extends TestCase
         $englishExpiryCount = app(ExpiryService::class)->items()->count();
         app()->setLocale('id');
         $this->assertSame($englishExpiryCount, app(ExpiryService::class)->items()->count());
+    }
+
+    public function test_indonesian_pages_have_no_missing_english_interface_translations(): void
+    {
+        $missing = [];
+        app('translator')->handleMissingKeysUsing(function ($key) use (&$missing) {
+            $missing[$key] = true;
+
+            return $key;
+        });
+        $admin = User::where('email', 'admin@crewing.test')->first();
+        foreach ($this->localizedPages() as $url) {
+            $this->actingAs($admin)->withSession(['locale' => 'id'])->get($url)
+                ->assertOk()->assertSee('<html lang="id">', false);
+        }
+
+        $english = array_filter(array_keys($missing), fn ($key) => preg_match(
+            '/(?<![:\w])(?:crew|crewing|fleet|payroll|training|medical|manager|rank|principal|compliance|expired|sign on|sign off|onboard|standby|blacklist|allotment|draft|gross|net pay|login|logout|password|overview|workspace|master|engine|deck|catering|interview|upload|download|generate|approve|approval|booking|ticket|travel|close|back|view|save|cancel|delete|edit|search|select|update|add|print|submit|refresh|reminder|export|file|reset|request|officer|rating|monitoring|endorsement|leave pay|overtime)(?!\w)/iu', $key
+        ));
+        $this->assertSame([], array_values($english), 'Missing Indonesian translations: '.implode('; ', $english));
     }
 
     public function test_pdf_dan_excel_dapat_diunduh(): void

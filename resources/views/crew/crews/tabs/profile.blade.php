@@ -8,7 +8,7 @@
                     <dt class="col-sm-4 text-muted fw-normal">{{ __('Nomor Crew') }}</dt><dd class="col-sm-8">{{ $crew->crew_no }}</dd>
                     <dt class="col-sm-4 text-muted fw-normal">{{ __('Jenis Kelamin') }}</dt><dd class="col-sm-8">{{ $o::label('gender', $crew->gender) }}</dd>
                     <dt class="col-sm-4 text-muted fw-normal">{{ __('Tempat, Tgl Lahir') }}</dt><dd class="col-sm-8">{{ $crew->birth_place ?: '—' }}, {{ fdate($crew->birth_date) }} ({{ $crew->age ?? '-' }} {{ __('th)') }}</dd>
-                    <dt class="col-sm-4 text-muted fw-normal">{{ __('Kewarganegaraan') }}</dt><dd class="col-sm-8">{{ $crew->nationality?->nationality ?? $crew->nationality?->name ?? '—' }}</dd>
+                    <dt class="col-sm-4 text-muted fw-normal">{{ __('Kewarganegaraan') }}</dt><dd class="col-sm-8">{{ \App\Support\Options::translateValue($crew->nationality?->nationality ?? $crew->nationality?->name ?? '—') }}</dd>
                     <dt class="col-sm-4 text-muted fw-normal">{{ __('NIK') }}</dt><dd class="col-sm-8">{{ $crew->id_card_number ?: '—' }}</dd>
                     <dt class="col-sm-4 text-muted fw-normal">{{ __('Agama') }}</dt><dd class="col-sm-8">{{ $crew->religion ?: '—' }}</dd>
                     <dt class="col-sm-4 text-muted fw-normal">{{ __('Status Pernikahan') }}</dt><dd class="col-sm-8">{{ $o::label('marital_status', $crew->marital_status) }}</dd>

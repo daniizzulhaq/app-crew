@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Crew '.$vessel->name)
+@section('title', __('Crew').' '.$vessel->name)
 
 @section('page-actions')
     <a href="{{ route('reports.vessel-crew', $vessel) }}" class="btn btn-light btn-sm" target="_blank"><i class="bi bi-file-pdf me-1"></i>{{ __('Crew List PDF') }}</a>
@@ -8,14 +8,14 @@
 
 @section('content')
     @include('layouts.partials.page-header', [
-        'title' => 'Crew List: '.$vessel->name,
+        'title' => __('Crew List').': '.$vessel->name,
         'breadcrumbs' => ['Vessels' => null, 'Crew per Kapal' => route('vessels.crew.index'), $vessel->name => null],
     ])
 
     <div class="card mb-4">
         <div class="card-body small d-flex flex-wrap gap-4">
             <span><span class="text-muted">{{ __('IMO') }}</span> {{ $vessel->imo_number }}</span>
-            <span><span class="text-muted">{{ __('Jenis') }}</span> {{ $vessel->vesselType?->name }}</span>
+            <span><span class="text-muted">{{ __('Jenis') }}</span> {{ \App\Support\Options::translateValue($vessel->vesselType?->name) }}</span>
             <span><span class="text-muted">{{ __('Principal') }}</span> {{ $vessel->principal?->name }}</span>
             <span><span class="text-muted">{{ __('Bendera') }}</span> {{ $vessel->flag?->name ?? '—' }}</span>
             <span><span class="text-muted">{{ __('Posisi kosong') }}</span> <strong class="{{ $comparison->sum('vacant') ? 'text-danger' : '' }}">{{ $comparison->sum('vacant') }}</strong></span>

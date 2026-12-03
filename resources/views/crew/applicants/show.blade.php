@@ -78,12 +78,14 @@
                     <dl class="row small mb-0">
                         <dt class="col-sm-4 text-muted fw-normal">{{ __('Rank dilamar') }}</dt><dd class="col-sm-8">{{ $applicant->appliedRank?->name }}</dd>
                         <dt class="col-sm-4 text-muted fw-normal">{{ __('Tempat, Tgl Lahir') }}</dt><dd class="col-sm-8">{{ $applicant->birth_place ?: '—' }}, {{ fdate($applicant->birth_date) }}</dd>
-                        <dt class="col-sm-4 text-muted fw-normal">{{ __('Kewarganegaraan') }}</dt><dd class="col-sm-8">{{ $applicant->nationality?->nationality ?? '—' }}</dd>
+                        <dt class="col-sm-4 text-muted fw-normal">{{ __('Kewarganegaraan') }}</dt><dd class="col-sm-8">{{ \App\Support\Options::translateValue($applicant->nationality?->nationality ?? '—') }}</dd>
                         <dt class="col-sm-4 text-muted fw-normal">{{ __('Email / Telepon') }}</dt><dd class="col-sm-8">{{ $applicant->email ?: '—' }} · {{ $applicant->phone ?: '—' }}</dd>
                         <dt class="col-sm-4 text-muted fw-normal">{{ __('Alamat') }}</dt><dd class="col-sm-8">{{ $applicant->address ?: '—' }}</dd>
                         <dt class="col-sm-4 text-muted fw-normal">{{ __('Tanggal melamar') }}</dt><dd class="col-sm-8">{{ fdate($applicant->applied_at) }}</dd>
                         <dt class="col-sm-4 text-muted fw-normal">{{ __('Interview') }}</dt><dd class="col-sm-8">{{ $applicant->interview_at?->translatedFormat('d M Y H:i') ?? '—' }}</dd>
-                        <dt class="col-sm-4 text-muted fw-normal">{{ __('Pengalaman') }}</dt><dd class="col-sm-8" style="white-space: pre-line">{{ $applicant->experience_summary ?: '—' }}</dd>
+                        @if ($applicant->experience_summary)
+                            <dt class="col-sm-4 text-muted fw-normal">{{ __('applicant_experience.legacy') }}</dt><dd class="col-sm-8" style="white-space: pre-line">{{ $applicant->experience_summary }}</dd>
+                        @endif
                         <dt class="col-sm-4 text-muted fw-normal">{{ __('Catatan') }}</dt><dd class="col-sm-8 mb-0">{{ $applicant->notes ?: '—' }}</dd>
                     </dl>
                 </div>
@@ -110,4 +112,5 @@
             @endif
         </div>
     </div>
+    @include('crew.applicants._experience-table')
 @endsection

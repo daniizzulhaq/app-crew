@@ -13,7 +13,7 @@
         <tr><td class="k">{{ __('Nama lengkap') }}</td><td class="bold">{{ $c->crew->full_name }}</td></tr>
         <tr><td class="k">{{ __('No. crew') }}</td><td>{{ $c->crew->crew_no }}</td></tr>
         <tr><td class="k">{{ __('Tempat, tanggal lahir') }}</td><td>{{ $c->crew->birth_place }}, {{ $c->crew->birth_date?->format('d/m/Y') }}</td></tr>
-        <tr><td class="k">{{ __('Kewarganegaraan') }}</td><td>{{ $c->crew->nationality?->nationality }}</td></tr>
+        <tr><td class="k">{{ __('Kewarganegaraan') }}</td><td>{{ \App\Support\Options::translateValue($c->crew->nationality?->nationality) }}</td></tr>
         <tr><td class="k">{{ __('Alamat') }}</td><td>{{ $c->crew->address }}</td></tr>
     </table>
 
@@ -21,7 +21,7 @@
     <table class="kv" width="100%">
         <tr><td class="k">{{ __('Nama kapal') }}</td><td>{{ $a->vessel->name }} {{ __('(IMO') }} {{ $a->vessel->imo_number }})</td></tr>
         <tr><td class="k">{{ __('Bendera') }}</td><td>{{ $a->vessel->flag?->name }}</td></tr>
-        <tr><td class="k">{{ __('Jabatan') }}</td><td>{{ $a->rank->code }} - {{ $a->rank->name }}</td></tr>
+        <tr><td class="k">{{ __('Jabatan') }}</td><td>{{ $a->rank->code }} - {{ \App\Support\Options::translateValue($a->rank->name) }}</td></tr>
         <tr><td class="k">{{ __('Masa kontrak') }}</td><td>{{ $c->duration_months }} {{ __('bulan,') }} {{ $c->start_date->format('d/m/Y') }} {{ __('s/d') }} {{ $c->end_date->format('d/m/Y') }}</td></tr>
     </table>
 

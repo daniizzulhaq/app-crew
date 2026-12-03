@@ -43,17 +43,17 @@ class PayrollReportController extends Controller implements HasMiddleware
             ))->values()->all();
 
             return ReportController::output($request->format, __('Laporan Payroll'), $rows['headings'], $rows['data'], 'laporan-payroll',
-                __('Periode ').($period?->label ?? '-').__(' · per ').['crew' => 'crew', 'vessel' => __('kapal'), 'principal' => 'principal'][$groupBy], $footer);
+                __('Periode ').($period?->label ?? '-').__(' · per ').['crew' => __('crew'), 'vessel' => __('kapal'), 'principal' => __('Principal')][$groupBy], $footer);
         }
 
         return view('payroll.reports.index', [
-            'periods'    => $periods,
-            'vessels'    => Vessel::orderBy('name')->pluck('name', 'id'),
+            'periods' => $periods,
+            'vessels' => Vessel::orderBy('name')->pluck('name', 'id'),
             'principals' => Principal::orderBy('name')->pluck('name', 'id'),
-            'headings'   => $rows['headings'],
-            'data'       => $rows['data'],
-            'groupBy'    => $groupBy,
-            'totals'     => $items->groupBy('currency.code')->map(fn ($g) => ['net' => $g->sum('net_pay'), 'gross' => $g->sum('gross_pay'), 'count' => $g->count()]),
+            'headings' => $rows['headings'],
+            'data' => $rows['data'],
+            'groupBy' => $groupBy,
+            'totals' => $items->groupBy('currency.code')->map(fn ($g) => ['net' => $g->sum('net_pay'), 'gross' => $g->sum('gross_pay'), 'count' => $g->count()]),
         ]);
     }
 
@@ -64,7 +64,7 @@ class PayrollReportController extends Controller implements HasMiddleware
         if ($groupBy === 'crew') {
             return [
                 'headings' => [__('Periode'), __('No. Crew'), __('Nama'), 'Rank', __('Kapal'), 'Principal', __('Hari'), __('Mata Uang'), 'Gross', __('Tambahan'), __('Potongan'), 'Net', 'Allotment', __('Tunai ke Crew')],
-                'data'     => $items->sortBy(fn ($i) => [$i->vessel->name, $i->rank->sort_order])->map(fn ($i) => [
+                'data' => $items->sortBy(fn ($i) => [$i->vessel->name, $i->rank->sort_order])->map(fn ($i) => [
                     $i->period->label, $i->crew->crew_no, $i->crew->full_name, $i->rank->code, $i->vessel->name, $i->vessel->principal?->name,
                     $i->days_onboard, $i->currency->code, $money($i->gross_pay), $money($i->total_additions), $money($i->total_deductions),
                     $money($i->net_pay), $money($i->allotment_amount), $money($i->cash_to_crew),
@@ -76,7 +76,7 @@ class PayrollReportController extends Controller implements HasMiddleware
 
         return [
             'headings' => [$groupBy === 'vessel' ? __('Kapal') : 'Principal', __('Periode'), __('Jumlah Crew'), __('Mata Uang'), '', __('Hari Total'), __('Rata-rata Hari'), 'Gross', __('Tambahan'), __('Potongan'), 'Net', 'Allotment', __('Tunai ke Crew')],
-            'data'     => $items->groupBy(fn ($i) => $key($i).'|'.$i->currency->code)->map(function ($g) use ($key, $money) {
+            'data' => $items->groupBy(fn ($i) => $key($i).'|'.$i->currency->code)->map(function ($g) use ($key, $money) {
                 $f = $g->first();
 
                 return [

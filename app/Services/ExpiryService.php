@@ -6,7 +6,6 @@ use App\Models\CompanySetting;
 use App\Models\CrewCertificate;
 use App\Models\CrewDocument;
 use App\Models\CrewMedical;
-use App\Models\Concerns\HasExpiry;
 use Illuminate\Support\Collection;
 
 /**
@@ -45,7 +44,7 @@ class ExpiryService
             CrewMedical::with(['crew.rank'])
                 ->whereIn('id', CrewMedical::selectRaw('MAX(id)')->groupBy('crew_id'))
                 ->expiringWithin($withinDays)->whereHas('crew', $crewFilter)->get()
-                ->each(fn ($m) => $rows->push($this->row('medical', 'Medical', __('Medical Check-up'), $m->certificate_number ?? '-', $m)));
+                ->each(fn ($m) => $rows->push($this->row('medical', __('Medical'), __('Medical Check-up'), $m->certificate_number ?? '-', $m)));
         }
 
         // Hanya ambil record terbaru per crew+jenis (record lama yang sudah diperbarui diabaikan)
@@ -67,25 +66,25 @@ class ExpiryService
         $items = $this->items();
 
         return [
-            'expired'  => $items->where('level', 'expired')->count(),
+            'expired' => $items->where('level', 'expired')->count(),
             'critical' => $items->where('level', 'critical')->count(),
-            'warning'  => $items->where('level', 'warning')->count(),
-            'items'    => $items,
+            'warning' => $items->where('level', 'warning')->count(),
+            'items' => $items,
         ];
     }
 
     protected function row(string $category, string $categoryLabel, string $name, ?string $number, $model): array
     {
         return [
-            'category'       => $category,
+            'category' => $category,
             'category_label' => $categoryLabel,
-            'name'           => $name,
-            'number'         => $number,
-            'expiry_date'    => $model->expiry_date,
-            'days'           => $model->days_to_expiry,
-            'level'          => $model->expiry_level,
-            'crew'           => $model->crew,
-            'model'          => $model,
+            'name' => $name,
+            'number' => $number,
+            'expiry_date' => $model->expiry_date,
+            'days' => $model->days_to_expiry,
+            'level' => $model->expiry_level,
+            'crew' => $model->crew,
+            'model' => $model,
         ];
     }
 
@@ -95,11 +94,11 @@ class ExpiryService
         $m = $row['model'];
 
         return match ($row['category']) {
-            'document'    => ! CrewDocument::where('crew_id', $m->crew_id)->where('document_type_id', $m->document_type_id)
+            'document' => ! CrewDocument::where('crew_id', $m->crew_id)->where('document_type_id', $m->document_type_id)
                 ->where(fn ($q) => $q->whereNull('expiry_date')->orWhere('expiry_date', '>', $m->expiry_date))->exists(),
             'certificate' => ! CrewCertificate::where('crew_id', $m->crew_id)->where('certificate_type_id', $m->certificate_type_id)
                 ->where(fn ($q) => $q->whereNull('expiry_date')->orWhere('expiry_date', '>', $m->expiry_date))->exists(),
-            default       => true,
+            default => true,
         };
     }
 }

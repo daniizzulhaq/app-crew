@@ -95,7 +95,7 @@
                     <tr>
                         <td>
                             <a href="{{ route('fleet.vessel', $v) }}" class="fw-medium text-decoration-none">{{ $v->name }}</a>
-                            <div class="small text-muted">{{ $v->vesselType?->name }} · {{ $v->onboard_assignments_count }} {{ __('onboard') }}</div>
+                            <div class="small text-muted">{{ \App\Support\Options::translateValue($v->vesselType?->name) }} · {{ $v->onboard_assignments_count }} {{ __('onboard') }}</div>
                             <div>{{ badge('vessel_status', $v->status) }}</div>
                         </td>
                         <td class="small">

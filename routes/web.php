@@ -75,6 +75,9 @@ Route::middleware(['auth', 'active'])->group(function () {
             ->whereIn('type', ['documents', 'certificates', 'medicals'])->whereNumber('id')->name('records.verify');
         Route::patch('applicants/{applicant}/status', [Crew\ApplicantController::class, 'changeStatus'])->name('applicants.status');
         Route::post('applicants/{applicant}/convert', [Crew\ApplicantController::class, 'convert'])->name('applicants.convert');
+        Route::get('applicants/experience/template', [Crew\ApplicantExperienceController::class, 'template'])->name('applicants.experience.template');
+        Route::post('applicants/experience/import', [Crew\ApplicantExperienceController::class, 'import'])->name('applicants.experience.import');
+        Route::get('applicants/{applicant}/experience/export', [Crew\ApplicantExperienceController::class, 'export'])->name('applicants.experience.export');
         Route::resource('applicants', Crew\ApplicantController::class);
 
         Route::resource('crews', Crew\CrewController::class);

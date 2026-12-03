@@ -21,7 +21,7 @@
                     'Status' => \App\Support\Options::label('vessel_status', $vessel->status),
                     __('Catatan') => $vessel->notes ?: '—',
                 ] as $k => $v)
-                    <tr><td class="k" style="width:40%">{{ $k }}</td><td class="v">{{ $v }}</td></tr>
+                    <tr><td class="k" style="width:40%">{{ __($k) }}</td><td class="v">{{ $v }}</td></tr>
                 @endforeach
             </table>
 

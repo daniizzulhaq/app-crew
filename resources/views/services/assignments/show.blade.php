@@ -11,7 +11,7 @@
     @endif
     @can('travel-requests.create')
         @if (in_array($a->status, ['approved', 'onboard']))
-            <a href="{{ route('travel.requests.create', ['assignment_id' => $a->id, 'purpose' => $a->status === 'approved' ? __('join') : 'sign_off']) }}" class="btn btn-light btn-sm">
+            <a href="{{ route('travel.requests.create', ['assignment_id' => $a->id, 'purpose' => $a->status === 'approved' ? 'join' : 'sign_off']) }}" class="btn btn-light btn-sm">
                 <i class="bi bi-airplane me-1"></i>{{ __('Buat Travel Request') }}
             </a>
         @endif
@@ -50,8 +50,8 @@
                         <dt class="col-sm-4 text-muted fw-normal">{{ __('Crew') }}</dt>
                         <dd class="col-sm-8"><a href="{{ route('crew.crews.show', $a->crew) }}" class="text-decoration-none fw-medium">{{ $a->crew->full_name }}</a> <span class="text-muted">{{ $a->crew->crew_no }} · {{ badge('crew_status', $a->crew->status) }}</span></dd>
                         <dt class="col-sm-4 text-muted fw-normal">{{ __('Kapal') }}</dt>
-                        <dd class="col-sm-8"><a href="{{ route('vessels.vessels.show', $a->vessel) }}" class="text-decoration-none">{{ $a->vessel->name }}</a> <span class="text-muted">({{ $a->vessel->vesselType->name }} · {{ $a->vessel->principal->name }})</span></dd>
-                        <dt class="col-sm-4 text-muted fw-normal">{{ __('Rank') }}</dt><dd class="col-sm-8">{{ $a->rank->code }} – {{ $a->rank->name }}</dd>
+                        <dd class="col-sm-8"><a href="{{ route('vessels.vessels.show', $a->vessel) }}" class="text-decoration-none">{{ $a->vessel->name }}</a> <span class="text-muted">({{ \App\Support\Options::translateValue($a->vessel->vesselType->name) }} · {{ $a->vessel->principal->name }})</span></dd>
+                        <dt class="col-sm-4 text-muted fw-normal">{{ __('Rank') }}</dt><dd class="col-sm-8">{{ $a->rank->code }} – {{ \App\Support\Options::translateValue($a->rank->name) }}</dd>
                         <dt class="col-sm-4 text-muted fw-normal">{{ __('Rencana') }}</dt><dd class="col-sm-8">{{ fdate($a->planned_sign_on) }} {{ __('s/d') }} {{ fdate($a->planned_sign_off) }}</dd>
                         @if ($a->reliefFor)
                             <dt class="col-sm-4 text-muted fw-normal">{{ __('Menggantikan') }}</dt><dd class="col-sm-8">{{ $a->reliefFor->crew->full_name }} ({{ $a->reliefFor->assignment_no }})</dd>
@@ -94,7 +94,7 @@
                     <form method="POST" action="{{ route('services.contracts.save', $a) }}" enctype="multipart/form-data" class="card-body" novalidate>
                         @csrf
                         @if (! $c && $w)
-                            <div class="alert alert-info small py-2">{{ __('Gaji default dari Wage Scale (') }}{{ $w->principal?->name ?? 'umum' }}{{ $w->vesselType ? ' · '.$w->vesselType->name : '' }}).</div>
+                            <div class="alert alert-info small py-2">{{ __('Gaji default dari Wage Scale (') }}{{ $w->principal?->name ?? 'umum' }}{{ \App\Support\Options::translateValue($w->vesselType ? ' · '.$w->vesselType->name : '') }}).</div>
                         @elseif (! $c)
                             <div class="alert alert-warning small py-2">{{ __('Wage scale untuk rank & kapal ini belum ada. Isi gaji secara manual.') }}</div>
                         @endif

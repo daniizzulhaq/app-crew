@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\Auditable;
+use App\Support\Options;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -37,6 +38,6 @@ class TrainingSchedule extends Model
 
     public function getLabelAttribute(): string
     {
-        return ($this->course?->name ?? '-').' · '.$this->start_date->format('d/m/Y').' · '.$this->location;
+        return Options::translateValue($this->course?->name ?? '-').' · '.$this->start_date->format('d/m/Y').' · '.$this->location;
     }
 }

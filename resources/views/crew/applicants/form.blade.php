@@ -23,7 +23,10 @@
                     @include('partials.field', ['name' => 'birth_date', 'label' => __('Tanggal Lahir'), 'type' => 'date', 'value' => $applicant->birth_date, 'col' => 'col-md-4'])
                     @include('partials.field', ['name' => 'applied_at', 'label' => __('Tanggal Melamar'), 'type' => 'date', 'value' => $applicant->applied_at, 'required' => true, 'col' => 'col-md-4'])
                     @include('partials.field', ['name' => 'address', 'label' => __('Alamat'), 'type' => 'textarea', 'rows' => 2, 'value' => $applicant->address, 'col' => 'col-12'])
-                    @include('partials.field', ['name' => 'experience_summary', 'label' => __('Ringkasan Pengalaman'), 'type' => 'textarea', 'rows' => 4, 'value' => $applicant->experience_summary, 'col' => 'col-12'])
+                    @include('crew.applicants._experience-form')
+                    @if ($applicant->experience_summary || old('experience_summary'))
+                        @include('partials.field', ['name' => 'experience_summary', 'label' => __('applicant_experience.legacy'), 'type' => 'textarea', 'rows' => 3, 'value' => $applicant->experience_summary, 'col' => 'col-12'])
+                    @endif
                     @include('partials.field', ['name' => 'cv', 'label' => __('File CV'), 'type' => 'file', 'accept' => '.pdf,.doc,.docx', 'fileUrl' => $applicant->cv_url, 'col' => 'col-md-6', 'help' => __('PDF/DOC, maksimal 5 MB')])
                     @include('partials.field', ['name' => 'interview_at', 'label' => __('Jadwal Interview'), 'type' => 'datetime-local', 'value' => $applicant->interview_at, 'col' => 'col-md-6'])
                     @include('partials.field', ['name' => 'notes', 'label' => __('Catatan'), 'type' => 'textarea', 'rows' => 2, 'value' => $applicant->notes, 'col' => 'col-12'])

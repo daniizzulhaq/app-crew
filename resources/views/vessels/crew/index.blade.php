@@ -20,7 +20,7 @@
                         <div class="d-flex justify-content-between align-items-start mb-2">
                             <div>
                                 <div class="fw-semibold">{{ $v->name }}</div>
-                                <div class="text-muted small">{{ $v->vesselType?->name }} · {{ $v->principal?->name }}</div>
+                                <div class="text-muted small">{{ \App\Support\Options::translateValue($v->vesselType?->name) }} · {{ $v->principal?->name }}</div>
                             </div>
                             @if ($v->vacant_total)
                                 <span class="badge text-bg-danger">{{ $v->vacant_total }} {{ __('kosong') }}</span>

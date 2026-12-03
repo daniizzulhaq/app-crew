@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php $cur = $item->currency->code; $editable = $item->period->isEditable(); @endphp
-@section('title', 'Payroll '.$item->crew->full_name)
+@section('title', __('Payroll').' '.$item->crew->full_name)
 
 @section('page-actions')
     @if (! $editable)

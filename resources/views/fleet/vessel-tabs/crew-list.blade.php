@@ -22,7 +22,7 @@
                     <a href="{{ route('fleet.crew', [$vessel, $r['crew']]) }}" class="text-decoration-none fw-medium">{{ $r['crew']->full_name }}</a>
                     <div class="text-muted small">{{ $r['crew']->crew_no }}</div>
                 </td>
-                <td class="small">{{ $r['crew']->nationality?->nationality ?: $r['crew']->nationality?->name ?? '—' }}</td>
+                <td class="small">{{ \App\Support\Options::translateValue($r['crew']->nationality?->nationality ?: $r['crew']->nationality?->name ?? '—') }}</td>
                 <td class="small">{{ fdate($a->sign_on_date) }}<div class="text-muted">{{ $a->signOnPort?->name }}</div></td>
                 <td>
                     {{ expiry_badge($r['contract']['end_date']) }}

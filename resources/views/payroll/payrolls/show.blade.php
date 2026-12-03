@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php $p = $period; @endphp
-@section('title', 'Payroll '.$p->label)
+@section('title', __('Payroll').' '.$p->label)
 
 @section('page-actions')
     @can('payroll-reports.view')
@@ -13,7 +13,7 @@
 @endsection
 
 @section('content')
-    @include('layouts.partials.page-header', ['title' => 'Payroll '.$p->label, 'breadcrumbs' => ['Payroll' => null, 'Monthly Payroll' => route('payroll.payrolls.index'), $p->label => null]])
+    @include('layouts.partials.page-header', ['title' => __('Payroll').' '.$p->label, 'breadcrumbs' => ['Payroll' => null, 'Monthly Payroll' => route('payroll.payrolls.index'), $p->label => null]])
 
     {{-- Status & aksi --}}
     <div class="card mb-4">

@@ -19,7 +19,7 @@
                 @forelse ($vessels as $v)
                     <tr>
                         <td class="fw-medium">{{ $v->name }}</td>
-                        <td>{{ $v->vesselType?->name }}</td>
+                        <td>{{ \App\Support\Options::translateValue($v->vesselType?->name) }}</td>
                         <td>{{ $v->principal?->name }}</td>
                         <td class="text-center">{{ $v->manning_scales_count }}</td>
                         <td class="text-center">{{ (int) $v->manning_scales_sum_required_count ?: '—' }}</td>

@@ -109,8 +109,8 @@ class BusinessRulesTest extends TestCase
             ->assertSessionHasErrors('eligibility');
 
         $errors = session('errors')->get('eligibility');
-        $this->assertTrue(collect($errors)->contains(fn ($e) => str_contains($e, 'Basic Safety Training')));
-        $this->assertTrue(collect($errors)->contains(fn ($e) => str_contains($e, 'medical')));
+        $this->assertTrue(collect($errors)->contains(fn ($e) => str_contains($e, __('Basic Safety Training'))));
+        $this->assertContains(__('Belum ada data medical check-up.'), $errors);
         $this->assertSame(0, Assignment::count());
 
         // Cek via AJAX
@@ -272,7 +272,7 @@ class BusinessRulesTest extends TestCase
         $this->actingAs($this->crewing)->post(route('crew.blacklist.store'), ['crew_id' => $crew->id, 'reason' => 'Pelanggaran berat di kapal', 'blacklisted_at' => today()->toDateString()])->assertRedirect();
         $this->assertSame('blacklisted', $crew->fresh()->status);
         $res = app(EligibilityService::class)->check($crew->fresh(), $this->rank->id, $this->vessel->vessel_type_id, today(), today()->addMonths(6));
-        $this->assertContains('Crew masuk daftar blacklist.', $res['issues']);
+        $this->assertContains(__('Crew masuk daftar blacklist.'), $res['issues']);
     }
 
     public function test_crud_dokumen_crew_dengan_upload_file(): void
@@ -409,10 +409,12 @@ class BusinessRulesTest extends TestCase
         ]);
         $sign = ['sign_on_date' => today()->toDateString(), 'sign_on_port_id' => Port::first()->id];
         $this->actingAs($this->crewing)->post(route('services.sign.on', $assignment), $sign)->assertSessionHasErrors('eligibility');
-        $this->assertStringContainsString('Medical berlaku', implode(' ', session('errors')->get('eligibility')));
+        $this->assertContains(__('Medical berlaku s/d :value1 (sebelum rencana sign off).', [
+            'value1' => $crew->latestMedical->expiry_date->format('d/m/Y'),
+        ]), session('errors')->get('eligibility'));
         $crew->update(['status' => 'blacklisted']);
         $this->post(route('services.sign.on', $assignment), $sign)->assertSessionHasErrors('eligibility');
-        $this->assertStringContainsString('blacklist', implode(' ', session('errors')->get('eligibility')));
+        $this->assertContains(__('Crew masuk daftar blacklist.'), session('errors')->get('eligibility'));
         $this->assertSame('approved', $assignment->fresh()->status);
         $this->assertSame('blacklisted', $crew->fresh()->status);
     }

@@ -55,6 +55,9 @@ class ApplicantController extends Controller implements HasMiddleware
     public function store(ApplicantRequest $request): RedirectResponse
     {
         $data = $request->safe()->except('cv');
+        if (isset($data['experience_entries'])) {
+            $data['experience_entries'] = array_values($data['experience_entries']);
+        }
         if ($request->hasFile('cv')) {
             $data['cv_path'] = $request->file('cv')->store('applicants', 'private');
         }
@@ -79,6 +82,9 @@ class ApplicantController extends Controller implements HasMiddleware
     {
         $previousFile = $applicant->cv_path;
         $data = $request->safe()->except('cv');
+        if (isset($data['experience_entries'])) {
+            $data['experience_entries'] = array_values($data['experience_entries']);
+        }
         if ($request->hasFile('cv')) {
             $data['cv_path'] = $request->file('cv')->store('applicants', 'private');
         }
@@ -131,7 +137,7 @@ class ApplicantController extends Controller implements HasMiddleware
                 'rank_id' => $applicant->applied_rank_id,
                 'status' => 'standby',
                 'joined_at' => today(),
-                'notes' => $applicant->experience_summary,
+                'notes' => $applicant->experience_text ?: null,
             ]);
             $applicant->update(['crew_id' => $crew->id]);
 

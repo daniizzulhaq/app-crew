@@ -5,7 +5,7 @@
 @endphp
 <span class="badge badge-{{ $colors[$state] ?? 'secondary' }}">{{ __($labels[$state] ?? __('Belum diperiksa')) }}</span>
 @if ($item->reviewer)
-    <small class="d-block text-muted mt-1">{{ $item->reviewer->name }}<br>{{ $item->verified_at?->format('d M Y H:i') }}</small>
+    <small class="d-block text-muted mt-1">{{ $item->reviewer->name }}<br>{{ $item->verified_at?->translatedFormat('d M Y H:i') }}</small>
 @endif
 @if ($item->verification_notes)<small class="d-block mt-1" style="max-width:220px;white-space:normal">{{ $item->verification_notes }}</small>@endif
 @can('crews.verify')

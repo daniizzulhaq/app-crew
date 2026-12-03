@@ -25,7 +25,7 @@
                     <dl class="row small mb-0">
                         <dt class="col-5 text-muted fw-normal">{{ __('IMO') }}</dt><dd class="col-7">{{ $vessel->imo_number }}</dd>
                         <dt class="col-5 text-muted fw-normal">{{ __('Call Sign') }}</dt><dd class="col-7">{{ $vessel->call_sign ?: '—' }}</dd>
-                        <dt class="col-5 text-muted fw-normal">{{ __('Jenis Kapal') }}</dt><dd class="col-7">{{ $vessel->vesselType?->name }}</dd>
+                        <dt class="col-5 text-muted fw-normal">{{ __('Jenis Kapal') }}</dt><dd class="col-7">{{ \App\Support\Options::translateValue($vessel->vesselType?->name) }}</dd>
                         <dt class="col-5 text-muted fw-normal">{{ __('Principal') }}</dt><dd class="col-7">{{ $vessel->principal?->name }}</dd>
                         <dt class="col-5 text-muted fw-normal">{{ __('Bendera') }}</dt><dd class="col-7">{{ $vessel->flag?->name ?? '—' }}</dd>
                         <dt class="col-5 text-muted fw-normal">{{ __('GT / DWT') }}</dt><dd class="col-7">{{ $vessel->gt ? number_format($vessel->gt) : '—' }} / {{ $vessel->dwt ? number_format($vessel->dwt) : '—' }}</dd>

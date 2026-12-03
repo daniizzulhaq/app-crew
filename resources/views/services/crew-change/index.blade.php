@@ -20,7 +20,7 @@
                     @php $a = $row['assignment']; @endphp
                     <tr>
                         <td><a href="{{ route('services.assignments.show', $a) }}" class="fw-medium text-decoration-none">{{ $a->crew->full_name }}</a><span class="d-block small text-muted">{{ __('sign on') }} {{ fdate($a->sign_on_date) }}</span></td>
-                        <td>{{ $a->vessel->name }} <span class="d-block small text-muted">{{ $a->rank->code }} – {{ $a->rank->name }}</span></td>
+                        <td>{{ $a->vessel->name }} <span class="d-block small text-muted">{{ $a->rank->code }} – {{ \App\Support\Options::translateValue($a->rank->name) }}</span></td>
                         <td>{{ expiry_badge($a->end_date, false) }}</td>
                         <td class="{{ $row['days_left'] < 0 ? 'text-danger fw-medium' : '' }}">{{ $row['days_left'] < 0 ? __('lewat ').abs($row['days_left']).__(' hr') : $row['days_left'].__(' hr') }}</td>
                         <td>

@@ -4,7 +4,7 @@
 
 @section('content')
     @include('layouts.partials.page-header', [
-        'title' => __('Hak Akses: ').$role->name,
+        'title' => __('Hak Akses: ').__($role->name),
         'breadcrumbs' => ['System' => null, 'Roles & Permissions' => route('system.roles.index'), $role->name => null],
     ])
 

@@ -38,7 +38,7 @@ class ReportController extends Controller
             $c->activeAssignment?->vessel?->name, $c->activeAssignment?->vessel?->principal?->name,
         ])->all();
 
-        return $this->output($request->format, __('Daftar Crew'), $headings, $rows, 'daftar-crew', 'Total '.count($rows).' crew');
+        return $this->output($request->format, __('Daftar Crew'), $headings, $rows, 'daftar-crew', __('Total :count crew', ['count' => count($rows)]));
     }
 
     /** CV / profil crew PDF. */

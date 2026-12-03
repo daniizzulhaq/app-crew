@@ -2,7 +2,7 @@
 <html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="utf-8">
-    <title>@yield('title')</title>
+    <title>{{ __($__env->yieldContent('title')) }}</title>
     <style>
         @page { margin: 28px 30px; }
         * { font-family: DejaVu Sans, sans-serif; }
@@ -44,7 +44,7 @@
                 <div class="muted">{{ str_replace("\n", ', ', (string) $co->address) }}{{ $co->phone ? ' · '.$co->phone : '' }}</div>
             </td>
             <td class="right">
-                <h1>@yield('title')</h1>
+                <h1>{{ __($__env->yieldContent('title')) }}</h1>
                 <div class="muted">@yield('subtitle')</div>
             </td>
         </tr></table>

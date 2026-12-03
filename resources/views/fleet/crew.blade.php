@@ -43,7 +43,7 @@
                         <tr>
                             <td class="k">{{ __('Nama Lengkap') }}</td><td class="v">{{ $crew->full_name }}</td>
                             <td class="k">{{ __('Crew ID') }}</td><td class="v">{{ $crew->crew_no }}</td>
-                            <td class="k">{{ __('Rank') }}</td><td class="v fw-semibold">{{ $assignment->rank?->name }} ({{ $assignment->rank?->code }})</td>
+                            <td class="k">{{ __('Rank') }}</td><td class="v fw-semibold">{{ \App\Support\Options::translateValue($assignment->rank?->name) }} ({{ $assignment->rank?->code }})</td>
                         </tr>
                         <tr>
                             <td class="k">{{ __('Status') }}</td><td class="v">{{ badge('crew_status', $crew->status) }}</td>
@@ -51,7 +51,7 @@
                             <td class="k">{{ __('Tempat Lahir') }}</td><td class="v">{{ $crew->birth_place ?: '—' }}</td>
                         </tr>
                         <tr>
-                            <td class="k">{{ __('Kebangsaan') }}</td><td class="v">{{ $crew->nationality?->nationality ?: $crew->nationality?->name ?? '—' }}</td>
+                            <td class="k">{{ __('Kebangsaan') }}</td><td class="v">{{ \App\Support\Options::translateValue($crew->nationality?->nationality ?: $crew->nationality?->name ?? '—') }}</td>
                             <td class="k">{{ __('Kapal') }}</td><td class="v fw-semibold">{{ $vessel->name }}</td>
                             <td class="k">{{ __('Status Penempatan') }}</td><td class="v">{{ badge('assignment_status', $assignment->status) }}</td>
                         </tr>
@@ -62,7 +62,7 @@
                         </tr>
                         <tr>
                             <td class="k">{{ __('Masa Kerja') }}</td><td class="v">{{ $empText }}</td>
-                            <td class="k">{{ __('Jenis Kapal') }}</td><td class="v">{{ $vessel->vesselType?->name }}</td>
+                            <td class="k">{{ __('Jenis Kapal') }}</td><td class="v">{{ \App\Support\Options::translateValue($vessel->vesselType?->name) }}</td>
                             <td class="k">{{ __('Crew Operator') }}</td><td class="v">{{ $vessel->pics->where('role', 'crew_operator')->sortByDesc('is_primary')->first()?->user?->name ?? '—' }}
                                 <span class="d-block text-muted small">{{ __('Fleet:') }} {{ $vessel->fleet?->name ?? '—' }} {{ __('· FM') }} {{ $vessel->fleet?->manager?->name ?? '—' }}</span></td>
                         </tr>

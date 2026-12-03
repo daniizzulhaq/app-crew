@@ -6,7 +6,7 @@
         @forelse ($items as $s)
             <tr>
                 <td class="fw-medium">{{ $s->vessel_name }}</td>
-                <td class="small">{{ $s->vesselType?->name ?? '—' }}</td>
+                <td class="small">{{ \App\Support\Options::translateValue($s->vesselType?->name ?? '—') }}</td>
                 <td class="small">{{ $s->company_name ?: '—' }}</td>
                 <td>{{ $s->rank?->code ?? '—' }}</td>
                 <td class="small">{{ fdate($s->sign_on_date) }}</td>

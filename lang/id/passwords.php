@@ -1,9 +1,9 @@
 <?php
 
 return [
-    'reset'     => 'Password Anda berhasil diatur ulang.',
-    'sent'      => 'Tautan reset password telah dikirim ke email Anda.',
+    'reset' => 'Kata sandi Anda berhasil diatur ulang.',
+    'sent' => 'Tautan pengaturan ulang kata sandi telah dikirim ke surel Anda.',
     'throttled' => 'Mohon tunggu sebelum mencoba lagi.',
-    'token'     => 'Token reset password tidak valid.',
-    'user'      => 'Email tersebut tidak terdaftar.',
+    'token' => 'Token pengaturan ulang kata sandi tidak valid.',
+    'user' => 'Surel tersebut tidak terdaftar.',
 ];

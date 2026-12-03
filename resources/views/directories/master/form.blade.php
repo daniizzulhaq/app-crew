@@ -2,7 +2,7 @@
 
 @php $isEdit = $item->exists; @endphp
 
-@section('title', ($isEdit ? __('Ubah ') : __('Tambah ')).$singular)
+@section('title', ($isEdit ? __('Ubah ') : __('Tambah ')).__($singular))
 
 @section('content')
     @include('layouts.partials.page-header', [

@@ -26,7 +26,7 @@
     <div class="card mb-3">
         <div class="card-body small d-flex flex-wrap row-gap-1 column-gap-4 py-2">
             <span><span class="text-muted">{{ __('IMO') }}</span> <strong>{{ $vessel->imo_number }}</strong></span>
-            <span><span class="text-muted">{{ __('Jenis') }}</span> {{ $vessel->vesselType?->name }}</span>
+            <span><span class="text-muted">{{ __('Jenis') }}</span> {{ \App\Support\Options::translateValue($vessel->vesselType?->name) }}</span>
             <span><span class="text-muted">{{ __('Principal') }}</span> {{ $vessel->principal?->name }}</span>
             <span><span class="text-muted">{{ __('Flag') }}</span> {{ $vessel->flag?->name ?? '—' }}</span>
             <span><span class="text-muted">{{ __('Fleet') }}</span> <strong>{{ $vessel->fleet?->name ?? '—' }}</strong></span>

@@ -10,7 +10,7 @@
             <tbody>
             @forelse ($items as $item)
                 <tr>
-                    <td><span class="fw-medium">{{ $item->vessel_name }}</span> <span class="small text-muted d-block">{{ $item->vesselType?->name }} {{ $item->gt ? '· GT '.number_format($item->gt) : '' }} {{ $item->flag ? '· '.$item->flag : '' }}</span></td>
+                    <td><span class="fw-medium">{{ $item->vessel_name }}</span> <span class="small text-muted d-block">{{ \App\Support\Options::translateValue($item->vesselType?->name) }} {{ $item->gt ? '· GT '.number_format($item->gt) : '' }} {{ $item->flag ? '· '.$item->flag : '' }}</span></td>
                     <td>{{ $item->company_name ?: '—' }}</td>
                     <td>{{ $item->rank?->code ?? '—' }}</td>
                     <td>{{ fdate($item->sign_on_date) }}</td>

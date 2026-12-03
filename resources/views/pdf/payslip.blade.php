@@ -12,7 +12,7 @@
                     <table class="kv" width="100%">
                         <tr><td class="k">{{ __('Nama') }}</td><td class="bold">{{ $item->crew->full_name }}</td></tr>
                         <tr><td class="k">{{ __('No. Crew') }}</td><td>{{ $item->crew->crew_no }}</td></tr>
-                        <tr><td class="k">{{ __('Rank') }}</td><td>{{ $item->rank->code }} - {{ $item->rank->name }}</td></tr>
+                        <tr><td class="k">{{ __('Rank') }}</td><td>{{ $item->rank->code }} - {{ \App\Support\Options::translateValue($item->rank->name) }}</td></tr>
                     </table>
                 </td>
                 <td width="50%">

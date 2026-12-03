@@ -37,7 +37,7 @@
                     <label for="crewRank" class="form-label">{{ __('Jabatan / Rank') }}</label>
                     <select id="crewRank" name="rank_id" class="form-select form-select-sm">
                         <option value="">{{ __('Semua rank') }}</option>
-                        @foreach ($ranks as $id => $name)<option value="{{ $id }}" @selected(request('rank_id') == $id)>{{ $name }}</option>@endforeach
+                        @foreach ($ranks as $id => $name)<option value="{{ $id }}" @selected(request('rank_id') == $id)>{{ \App\Support\Options::translateValue($name) }}</option>@endforeach
                     </select>
                 </div>
                 <div class="col-6 col-md-2">
@@ -89,7 +89,7 @@
                                 </div>
                             </div>
                         </td>
-                        <td>{{ $c->rank?->code }} <span class="text-muted small d-block">{{ $c->rank?->name }}</span></td>
+                        <td>{{ $c->rank?->code }} <span class="text-muted small d-block">{{ \App\Support\Options::translateValue($c->rank?->name) }}</span></td>
                         <td>{{ $c->age ?? '—' }}</td>
                         <td>
                             @if ($c->activeAssignment)
