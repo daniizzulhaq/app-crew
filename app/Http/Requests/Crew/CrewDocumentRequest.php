@@ -4,6 +4,7 @@ namespace App\Http\Requests\Crew;
 
 use App\Models\DocumentType;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class CrewDocumentRequest extends FormRequest
 {
@@ -18,12 +19,12 @@ class CrewDocumentRequest extends FormRequest
 
         return [
             'document_type_id' => ['required', 'exists:document_types,id'],
-            'number'           => ['required', 'string', 'max:100'],
-            'issue_place'      => ['nullable', 'string', 'max:100'],
-            'issue_date'       => ['nullable', 'date', 'before_or_equal:today'],
-            'expiry_date'      => [$type?->has_expiry ? 'required' : 'nullable', 'date', 'after_or_equal:issue_date'],
-            'file'             => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
-            'notes'            => ['nullable', 'string', 'max:1000'],
+            'number' => ['required', 'string', 'max:100'],
+            'issue_place' => ['nullable', 'string', 'max:100'],
+            'issue_date' => ['nullable', 'date', 'before_or_equal:today'],
+            'expiry_date' => [$type?->has_expiry ? 'required' : 'nullable', 'date', Rule::when($this->filled('issue_date'), ['after_or_equal:issue_date'])],
+            'file' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
+            'notes' => ['nullable', 'string', 'max:1000'],
         ];
     }
 

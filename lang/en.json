@@ -2080,5 +2080,12 @@
     "Ganti Foto": "Replace Photo",
     "Unggah Foto": "Upload Photo",
     "JPG, PNG, atau WebP, maksimal 2 MB.": "JPG, PNG, or WebP, maximum 2 MB.",
-    "Belum ada foto kru.": "No crew photo yet."
+    "Belum ada foto kru.": "No crew photo yet.",
+    "Pelamar sudah menjadi kru. Kelola dokumen dan sertifikat melalui profil kru.": "This applicant has become a crew member. Manage documents and certificates through the crew profile.",
+    "Dokumen dan sertifikat dapat diisi sejak melamar dan otomatis disalin saat pelamar dijadikan kru.": "Documents and certificates can be added during recruitment and are automatically copied when the applicant becomes a crew member.",
+    "PDF/JPG/PNG, maksimal 5 MB.": "PDF/JPG/PNG, maximum 5 MB.",
+    "Berkas pelamar tidak ditemukan. Unggah ulang berkas sebelum dijadikan kru.": "An applicant file is missing. Upload it again before converting to crew.",
+    "Pelamar berhasil dijadikan kru :value1. Dokumen dan sertifikat ikut disalin ke profil kru.": "Applicant converted to crew :value1. Documents and certificates were copied to the crew profile.",
+    "Data berhasil disimpan.": "Record saved successfully.",
+    "Data berhasil dihapus.": "Record deleted successfully."
 }

@@ -80,6 +80,14 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('applicants/{applicant}/experience/export', [Crew\ApplicantExperienceController::class, 'export'])->name('applicants.experience.export');
         Route::resource('applicants', Crew\ApplicantController::class);
 
+        Route::controller(Crew\ApplicantRecordController::class)->prefix('applicants/{applicant}/records/{type}')->name('applicant-records.')
+            ->whereIn('type', array_keys(Crew\ApplicantRecordController::TYPES))->group(function () {
+                Route::post('/', 'store')->name('store');
+                Route::get('{id}/edit', 'edit')->whereNumber('id')->name('edit');
+                Route::put('{id}', 'update')->whereNumber('id')->name('update');
+                Route::delete('{id}', 'destroy')->whereNumber('id')->name('destroy');
+            });
+
         Route::resource('crews', Crew\CrewController::class);
 
         // Data turunan crew (tab detail)

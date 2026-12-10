@@ -6,6 +6,7 @@ use App\Models\Concerns\Auditable;
 use App\Support\ApplicantExperience;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Applicant extends Model
 {
@@ -50,6 +51,16 @@ class Applicant extends Model
     public function canMoveTo(string $status): bool
     {
         return in_array($status, self::FLOW[$this->status] ?? []);
+    }
+
+    public function documents(): HasMany
+    {
+        return $this->hasMany(ApplicantDocument::class);
+    }
+
+    public function certificates(): HasMany
+    {
+        return $this->hasMany(ApplicantCertificate::class);
     }
 
     public function canConvert(): bool

@@ -70,6 +70,19 @@
         </div>
     </div>
 
+    <ul class="nav nav-tabs crew-tabs mb-3 flex-nowrap overflow-auto">
+        @foreach (['profile' => __('Profil'), 'documents' => __('Dokumen'), 'certificates' => __('Sertifikat')] as $key => $label)
+            <li class="nav-item">
+                <a class="nav-link text-nowrap {{ $tab === $key ? 'active' : '' }}" href="{{ route('crew.applicants.show', [$applicant, 'tab' => $key]) }}">
+                    {{ $label }} @if ($key !== 'profile')<span class="badge text-bg-light ms-1">{{ $applicant->{$key.'_count'} }}</span>@endif
+                </a>
+            </li>
+        @endforeach
+    </ul>
+
+    @if ($tab !== 'profile')
+        @include('crew.applicants.records.index', ['type' => $tab])
+    @else
     <div class="row g-4">
         <div class="col-lg-8">
             <div class="card">
@@ -113,4 +126,5 @@
         </div>
     </div>
     @include('crew.applicants._experience-table')
+    @endif
 @endsection

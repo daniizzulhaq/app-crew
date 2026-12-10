@@ -6,8 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Crew\ApplicantRequest;
 use App\Models\Applicant;
 use App\Models\Country;
-use App\Models\Crew;
 use App\Models\Rank;
+use App\Services\ApplicantConversionService;
 use App\Support\Options;
 use App\Support\PrivateFiles;
 use Illuminate\Http\RedirectResponse;
@@ -15,7 +15,6 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -66,11 +65,18 @@ class ApplicantController extends Controller implements HasMiddleware
         return redirect()->route('crew.applicants.show', $applicant)->with('success', __('Pelamar berhasil ditambahkan.'));
     }
 
-    public function show(Applicant $applicant): View
+    public function show(Request $request, Applicant $applicant): View
     {
         $applicant->load(['appliedRank', 'nationality', 'crew']);
+        $applicant->loadCount(['documents', 'certificates']);
+        $tab = in_array($request->tab, ['documents', 'certificates']) ? $request->tab : 'profile';
+        $data = ['applicant' => $applicant, 'tab' => $tab];
+        if ($tab !== 'profile') {
+            $data += CrewRecordController::options($tab);
+            $data['items'] = $applicant->{$tab}()->with($tab === 'documents' ? 'documentType' : 'certificateType')->latest('id')->get();
+        }
 
-        return view('crew.applicants.show', ['applicant' => $applicant]);
+        return view('crew.applicants.show', $data);
     }
 
     public function edit(Applicant $applicant): View
@@ -119,41 +125,29 @@ class ApplicantController extends Controller implements HasMiddleware
     }
 
     /** Konversi pelamar Diterima menjadi crew (Standby). */
-    public function convert(Applicant $applicant): RedirectResponse
+    public function convert(Applicant $applicant, ApplicantConversionService $conversion): RedirectResponse
     {
         if (! $applicant->canConvert()) {
             return back()->with('error', __('Hanya pelamar berstatus Diterima yang belum dikonversi yang dapat dijadikan crew.'));
         }
 
-        $crew = DB::transaction(function () use ($applicant) {
-            $crew = Crew::create([
-                'full_name' => $applicant->full_name,
-                'email' => $applicant->email,
-                'phone' => $applicant->phone,
-                'birth_date' => $applicant->birth_date,
-                'birth_place' => $applicant->birth_place,
-                'nationality_id' => $applicant->nationality_id,
-                'address' => $applicant->address,
-                'rank_id' => $applicant->applied_rank_id,
-                'status' => 'standby',
-                'joined_at' => today(),
-                'notes' => $applicant->experience_text ?: null,
-            ]);
-            $applicant->update(['crew_id' => $crew->id]);
-
-            return $crew;
-        });
+        $crew = $conversion->convert($applicant);
 
         return redirect()->route('crew.crews.show', $crew)
-            ->with('success', __('Pelamar berhasil dikonversi menjadi crew :value1. Lengkapi dokumen, sertifikat dan medical.', ['value1' => $crew->crew_no]));
+            ->with('success', __('Pelamar berhasil dijadikan kru :value1. Dokumen dan sertifikat ikut disalin ke profil kru.', ['value1' => $crew->crew_no]));
     }
 
     public function destroy(Applicant $applicant): RedirectResponse
     {
-        $applicant->delete();
-        if ($applicant->cv_path) {
-            Storage::disk('private')->delete($applicant->cv_path);
-        }
+        DB::transaction(function () use ($applicant) {
+            $applicant = Applicant::whereKey($applicant->id)->lockForUpdate()->firstOrFail();
+            $paths = $applicant->documents()->pluck('file_path')
+                ->merge($applicant->certificates()->pluck('file_path'))->push($applicant->cv_path);
+            $applicant->delete();
+            foreach ($paths as $path) {
+                PrivateFiles::deleteAfterCommit($path);
+            }
+        });
 
         return redirect()->route('crew.applicants.index')->with('success', __('Data pelamar berhasil dihapus.'));
     }

@@ -3,6 +3,8 @@
 namespace App\Support;
 
 use App\Models\Applicant;
+use App\Models\ApplicantCertificate;
+use App\Models\ApplicantDocument;
 use App\Models\Contract;
 use App\Models\CrewCertificate;
 use App\Models\CrewDocument;
@@ -21,6 +23,8 @@ class PrivateFiles
         'medicals' => [CrewMedical::class, 'file_path', 'crews.view'],
         'contracts' => [Contract::class, 'file_path', 'contracts.view'],
         'applicants' => [Applicant::class, 'cv_path', 'applicants.view'],
+        'applicant-documents' => [ApplicantDocument::class, 'file_path', 'applicants.view'],
+        'applicant-certificates' => [ApplicantCertificate::class, 'file_path', 'applicants.view'],
         'tickets' => [TravelTicket::class, 'file_path', 'tickets.view'],
         'visas' => [TravelVisa::class, 'file_path', 'visas.view'],
     ];
