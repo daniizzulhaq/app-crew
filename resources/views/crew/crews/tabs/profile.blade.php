@@ -26,6 +26,16 @@
         </div>
     </div>
     <div class="col-lg-4">
+        <div class="card mb-3">
+            <div class="card-header">{{ __('Foto Kru') }}</div>
+            <div class="card-body text-center">
+                @if ($crew->photo_url)
+                    <img src="{{ $crew->photo_url }}" class="rounded img-fluid" style="max-height:240px" alt="{{ __('Foto crew') }}">
+                @else
+                    <span class="text-muted small">{{ __('Belum ada foto kru.') }}</span>
+                @endif
+            </div>
+        </div>
         <div class="row g-3">
             <div class="col-6"><div class="card stat-card"><div class="card-body"><div class="stat-value fs-5">{{ \App\Models\SeaServiceRecord::formatDuration($stats['sea_days']) }}</div><div class="stat-label">{{ __('Total masa layar') }}</div></div></div></div>
             <div class="col-6"><div class="card stat-card"><div class="card-body"><div class="stat-value fs-5">{{ $stats['contracts'] }}</div><div class="stat-label">{{ __('Kontrak selesai') }}</div></div></div></div>
@@ -34,10 +44,11 @@
         </div>
 
         <div class="card mt-3">
-            <div class="card-header">{{ __('Next of Kin') }}</div>
+            <div class="card-header">{{ __('Data NOK (Next of Kin)') }}</div>
             <div class="card-body small">
                 @if ($nextOfKin)
                     <div class="fw-medium">{{ $nextOfKin->name }}</div>
+                    <div class="text-muted">{{ __('Tempat, Tgl Lahir') }}: {{ $nextOfKin->birth_place ?: '-' }}, {{ fdate($nextOfKin->birth_date) }}</div>
                     <div class="text-muted">{{ $o::label('relationship', $nextOfKin->relationship) }} · {{ $nextOfKin->phone ?: '-' }}</div>
                     <div>{{ $nextOfKin->address }}</div>
                 @else

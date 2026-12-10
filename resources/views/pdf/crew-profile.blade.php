@@ -77,5 +77,8 @@
 
     @php $nok = $crew->families->firstWhere('is_next_of_kin', true); @endphp
     <h2>{{ __('Next of Kin') }}</h2>
+    @if ($nok)
+        <p>{{ __('Tempat, Tgl Lahir') }}: {{ $nok->birth_place ?: '-' }}, {{ fdate($nok->birth_date) }}</p>
+    @endif
     <p>{{ $nok ? $nok->name.' ('.$o::label('relationship', $nok->relationship).') · '.$nok->phone.' · '.$nok->address : '-' }}</p>
 @endsection

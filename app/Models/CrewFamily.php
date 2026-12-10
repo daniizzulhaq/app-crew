@@ -12,7 +12,7 @@ class CrewFamily extends Model
 
     protected string $auditLogName = 'crews';
 
-    protected $fillable = ['crew_id', 'name', 'relationship', 'birth_date', 'phone', 'address', 'is_next_of_kin'];
+    protected $fillable = ['crew_id', 'name', 'relationship', 'birth_place', 'birth_date', 'phone', 'address', 'is_next_of_kin'];
 
     protected function casts(): array
     {

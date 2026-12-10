@@ -21,17 +21,18 @@ class CrewFamilyRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'           => ['required', 'string', 'max:150'],
-            'relationship'   => ['required', Rule::in(Options::keys('relationship'))],
-            'birth_date'     => ['nullable', 'date', 'before:today'],
-            'phone'          => ['nullable', 'string', 'max:30'],
-            'address'        => ['nullable', 'string', 'max:1000'],
+            'name' => ['required', 'string', 'max:150'],
+            'relationship' => ['required', Rule::in(Options::keys('relationship'))],
+            'birth_place' => ['nullable', 'string', 'max:100'],
+            'birth_date' => ['nullable', 'date', 'before:today'],
+            'phone' => ['nullable', 'string', 'max:30'],
+            'address' => ['nullable', 'string', 'max:1000'],
             'is_next_of_kin' => ['boolean'],
         ];
     }
 
     public function attributes(): array
     {
-        return ['name' => __('nama'), 'relationship' => __('hubungan'), 'birth_date' => __('tanggal lahir'), 'phone' => __('telepon'), 'address' => __('alamat')];
+        return ['name' => __('nama'), 'relationship' => __('hubungan'), 'birth_place' => __('tempat lahir'), 'birth_date' => __('tanggal lahir'), 'phone' => __('telepon'), 'address' => __('alamat')];
     }
 }

@@ -16,6 +16,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 use Spatie\Activitylog\Models\Activity;
@@ -74,16 +75,13 @@ class CrewController extends Controller implements HasMiddleware
     {
         return view('crew.crews.form', $this->formOptions() + [
             'crew' => new Crew(['status' => 'standby', 'gender' => 'male', 'joined_at' => today(), 'nationality_id' => Country::where('code', 'ID')->value('id')]),
+            'nextOfKin' => null,
         ]);
     }
 
     public function store(CrewRequest $request): RedirectResponse
     {
-        $data = $request->safe()->except('photo');
-        if ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('crews/photos', 'public');
-        }
-        $crew = Crew::create($data);
+        $crew = $this->saveCrew($request, new Crew);
 
         return redirect()->route('crew.crews.show', $crew)->with('success', __('Crew :value1 (:value2) berhasil ditambahkan.', ['value1' => $crew->full_name, 'value2' => $crew->crew_no]));
     }
@@ -130,12 +128,24 @@ class CrewController extends Controller implements HasMiddleware
 
     public function edit(Crew $crew): View
     {
-        return view('crew.crews.form', $this->formOptions() + ['crew' => $crew]);
+        return view('crew.crews.form', $this->formOptions() + [
+            'crew' => $crew,
+            'nextOfKin' => $crew->families()->where('is_next_of_kin', true)->first(),
+        ]);
     }
 
     public function update(CrewRequest $request, Crew $crew): RedirectResponse
     {
-        $data = $request->safe()->except('photo');
+        $this->saveCrew($request, $crew);
+
+        return redirect()->route('crew.crews.show', $crew)->with('success', __('Data crew berhasil diperbarui.'));
+    }
+
+    protected function saveCrew(CrewRequest $request, Crew $crew): Crew
+    {
+        $data = $request->safe()->except(['photo', 'nok']);
+        $nok = $request->validated('nok') ?? [];
+        $previousPhoto = $crew->photo;
 
         // Status onboard & blacklist tidak boleh ditimpa dari form profil
         if (in_array($crew->status, ['onboard', 'blacklisted'])) {
@@ -143,14 +153,30 @@ class CrewController extends Controller implements HasMiddleware
         }
 
         if ($request->hasFile('photo')) {
-            if ($crew->photo) {
-                Storage::disk('public')->delete($crew->photo);
-            }
             $data['photo'] = $request->file('photo')->store('crews/photos', 'public');
         }
-        $crew->update($data);
 
-        return redirect()->route('crew.crews.show', $crew)->with('success', __('Data crew berhasil diperbarui.'));
+        try {
+            DB::transaction(function () use ($crew, $data, $nok) {
+                $crew->fill($data)->save();
+                if (filled($nok['name'] ?? null)) {
+                    $record = $crew->families()->where('is_next_of_kin', true)->firstOrNew();
+                    $record->fill($nok + ['is_next_of_kin' => true])->save();
+                    $crew->families()->whereKeyNot($record->id)->update(['is_next_of_kin' => false]);
+                }
+            });
+        } catch (\Throwable $exception) {
+            if (isset($data['photo'])) {
+                Storage::disk('public')->delete($data['photo']);
+            }
+            throw $exception;
+        }
+
+        if (isset($data['photo']) && $previousPhoto) {
+            Storage::disk('public')->delete($previousPhoto);
+        }
+
+        return $crew;
     }
 
     public function destroy(Crew $crew): RedirectResponse

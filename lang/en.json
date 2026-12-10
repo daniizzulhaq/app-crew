@@ -2068,5 +2068,17 @@
     "· total": "· total",
     "ECDIS Generic Course": "ECDIS Generic Course",
     "Refreshment Safety Culture": "Refreshment Safety Culture",
-    "Basic Oil & Chemical Tanker": "Basic Oil & Chemical Tanker"
+    "Basic Oil & Chemical Tanker": "Basic Oil & Chemical Tanker",
+    "Data NOK (Next of Kin)": "NOK (Next of Kin) Details",
+    "Keluarga yang dapat dihubungi dalam keadaan darurat. Jika diisi, nama dan hubungan wajib dilengkapi. Data ini juga tersedia di tab Keluarga.": "Family member to contact in an emergency. If provided, name and relationship are required. These details are also available in the Family tab.",
+    "Nama NOK": "NOK Name",
+    "Hubungan NOK": "NOK Relationship",
+    "Tempat lahir NOK": "NOK place of birth",
+    "Tanggal lahir NOK": "NOK date of birth",
+    "Telepon NOK": "NOK phone number",
+    "Foto Kru": "Crew Photo",
+    "Ganti Foto": "Replace Photo",
+    "Unggah Foto": "Upload Photo",
+    "JPG, PNG, atau WebP, maksimal 2 MB.": "JPG, PNG, or WebP, maximum 2 MB.",
+    "Belum ada foto kru.": "No crew photo yet."
 }

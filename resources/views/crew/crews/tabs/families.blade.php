@@ -6,13 +6,13 @@
     </div>
     <div class="table-responsive">
         <table class="table">
-            <thead><tr><th>{{ __('Nama') }}</th><th>{{ __('Hubungan') }}</th><th>{{ __('Tgl Lahir') }}</th><th>{{ __('Telepon') }}</th><th>{{ __('Alamat') }}</th><th></th></tr></thead>
+            <thead><tr><th>{{ __('Nama') }}</th><th>{{ __('Hubungan') }}</th><th>{{ __('Tempat, Tgl Lahir') }}</th><th>{{ __('Telepon') }}</th><th>{{ __('Alamat') }}</th><th></th></tr></thead>
             <tbody>
             @forelse ($items as $item)
                 <tr>
                     <td class="fw-medium">{{ $item->name }} @if ($item->is_next_of_kin)<span class="badge text-bg-primary ms-1">{{ __('Next of Kin') }}</span>@endif</td>
                     <td>{{ \App\Support\Options::label('relationship', $item->relationship) }}</td>
-                    <td>{{ fdate($item->birth_date) }}</td>
+                    <td>{{ $item->birth_place ?: '-' }}, {{ fdate($item->birth_date) }}</td>
                     <td>{{ $item->phone ?: '—' }}</td>
                     <td class="small">{{ $item->address ?: '—' }}</td>
                     <td class="text-end text-nowrap">@include('crew.crews.tabs._row-actions')</td>

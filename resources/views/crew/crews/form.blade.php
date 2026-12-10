@@ -37,6 +37,20 @@
                 </div>
 
                 <div class="card mt-4">
+                    <div class="card-header"><i class="bi bi-people me-2 text-muted"></i>{{ __('Data NOK (Next of Kin)') }}</div>
+                    <div class="card-body">
+                        <p class="small text-muted">{{ __('Keluarga yang dapat dihubungi dalam keadaan darurat. Jika diisi, nama dan hubungan wajib dilengkapi. Data ini juga tersedia di tab Keluarga.') }}</p>
+                        <div class="row g-3">
+                            @include('partials.field', ['name' => 'nok[name]', 'label' => __('Nama NOK'), 'value' => $nextOfKin?->name, 'col' => 'col-md-6'])
+                            @include('partials.field', ['name' => 'nok[relationship]', 'label' => __('Hubungan NOK'), 'type' => 'select', 'options' => $o::get('relationship'), 'value' => $nextOfKin?->relationship, 'col' => 'col-md-6'])
+                            @include('partials.field', ['name' => 'nok[birth_place]', 'label' => __('Tempat Lahir'), 'value' => $nextOfKin?->birth_place, 'col' => 'col-md-6'])
+                            @include('partials.field', ['name' => 'nok[birth_date]', 'label' => __('Tanggal Lahir'), 'type' => 'date', 'value' => $nextOfKin?->birth_date, 'col' => 'col-md-6'])
+                            @include('partials.field', ['name' => 'nok[phone]', 'label' => __('Telepon / WhatsApp'), 'type' => 'tel', 'value' => $nextOfKin?->phone, 'col' => 'col-12'])
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
                     <div class="card-header"><i class="bi bi-rulers me-2 text-muted"></i>{{ __('Ukuran & Fisik') }}</div>
                     <div class="card-body">
                         <div class="row g-3">
@@ -50,6 +64,19 @@
             </div>
 
             <div class="col-lg-4">
+                <div class="card mb-4">
+                    <div class="card-header"><i class="bi bi-camera me-2 text-muted"></i>{{ __('Foto Kru') }}</div>
+                    <div class="card-body">
+                        <div class="text-center mb-3">
+                            <img id="photoPreview" src="{{ $crew->photo_url }}" class="rounded {{ $crew->photo_url ? '' : 'd-none' }}" style="width:150px;height:190px;object-fit:cover" alt="{{ __('Foto crew') }}">
+                        </div>
+                        <label for="crewPhoto" class="form-label">{{ $crew->photo ? __('Ganti Foto') : __('Unggah Foto') }}</label>
+                        <input id="crewPhoto" type="file" name="photo" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm @error('photo') is-invalid @enderror" data-preview="#photoPreview">
+                        @error('photo')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        <div class="form-text">{{ __('JPG, PNG, atau WebP, maksimal 2 MB.') }}</div>
+                    </div>
+                </div>
+
                 <div class="card">
                     <div class="card-header"><i class="bi bi-briefcase me-2 text-muted"></i>{{ __('Kepegawaian') }}</div>
                     <div class="card-body">
@@ -68,16 +95,6 @@
                             @include('partials.field', ['name' => 'joined_at', 'label' => __('Tanggal Bergabung'), 'type' => 'date', 'value' => $crew->joined_at, 'col' => 'col-12'])
                             @include('partials.field', ['name' => 'notes', 'label' => __('Catatan'), 'type' => 'textarea', 'value' => $crew->notes, 'col' => 'col-12'])
                         </div>
-                    </div>
-                </div>
-
-                <div class="card mt-4">
-                    <div class="card-header"><i class="bi bi-camera me-2 text-muted"></i>{{ __('Foto') }}</div>
-                    <div class="card-body text-center">
-                        <img id="photoPreview" src="{{ $crew->photo_url }}" class="rounded mb-3 {{ $crew->photo_url ? '' : 'd-none' }}" style="max-height:160px" alt="">
-                        <input type="file" name="photo" accept="image/*" aria-label="{{ __('Foto crew') }}" class="form-control form-control-sm @error('photo') is-invalid @enderror" data-preview="#photoPreview">
-                        @error('photo')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                        <div class="form-text">{{ __('JPG/PNG, maksimal 2 MB.') }}</div>
                     </div>
                 </div>
 
