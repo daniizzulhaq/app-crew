@@ -1,7 +1,7 @@
 @extends('pdf.layout')
 
 @section('title', 'Crew List')
-@section('subtitle', $vessel->name.' · IMO '.$vessel->imo_number.' · '.($vessel->flag?->name ?? '').__(' · per ').now()->format('d/m/Y'))
+@section('subtitle', $vessel->name.' · IMO '.$vessel->imo_number.' · '.($vessel->flag?->name ?? '').__(' · per ').now()->translatedFormat('d M Y'))
 
 @section('content')
     @php
@@ -21,12 +21,12 @@
                 <td>{{ $a->crew->full_name }}</td>
                 <td>{{ $a->rank->code }}</td>
                 <td>{{ \App\Support\Options::translateValue($a->crew->nationality?->nationality) }}</td>
-                <td>{{ $a->crew->birth_date?->format('d/m/Y') }}</td>
-                <td>{{ $pp?->number }}</td><td>{{ $pp?->expiry_date?->format('d/m/Y') }}</td>
-                <td>{{ $sb?->number }}</td><td>{{ $sb?->expiry_date?->format('d/m/Y') }}</td>
-                <td>{{ $a->sign_on_date?->format('d/m/Y') }}</td>
+                <td>{{ $a->crew->birth_date?->translatedFormat('d M Y') }}</td>
+                <td>{{ $pp?->number }}</td><td>{{ $pp?->expiry_date?->translatedFormat('d M Y') }}</td>
+                <td>{{ $sb?->number }}</td><td>{{ $sb?->expiry_date?->translatedFormat('d M Y') }}</td>
+                <td>{{ $a->sign_on_date?->translatedFormat('d M Y') }}</td>
                 <td>{{ $a->signOnPort?->name }}</td>
-                <td>{{ $a->end_date?->format('d/m/Y') }}</td>
+                <td>{{ $a->end_date?->translatedFormat('d M Y') }}</td>
             </tr>
         @empty
             <tr><td colspan="12" class="center muted">{{ __('Tidak ada crew onboard.') }}</td></tr>

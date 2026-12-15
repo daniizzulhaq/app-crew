@@ -19,7 +19,7 @@
                     <table class="kv" width="100%">
                         <tr><td class="k">{{ __('Kapal') }}</td><td>{{ $item->vessel->name }}</td></tr>
                         <tr><td class="k">{{ __('Principal') }}</td><td>{{ $item->vessel->principal?->name }}</td></tr>
-                        <tr><td class="k">{{ __('Periode kerja') }}</td><td>{{ $item->period_start->format('d/m/Y') }} - {{ $item->period_end->format('d/m/Y') }} ({{ $item->days_onboard }}/{{ $item->days_in_month }} {{ __('hari)') }}</td></tr>
+                        <tr><td class="k">{{ __('Periode kerja') }}</td><td>{{ $item->period_start->translatedFormat('d M Y') }} - {{ $item->period_end->translatedFormat('d M Y') }} ({{ $item->days_onboard }}/{{ $item->days_in_month }} {{ __('hari)') }}</td></tr>
                     </table>
                 </td>
             </tr>

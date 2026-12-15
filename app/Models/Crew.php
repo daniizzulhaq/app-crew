@@ -35,8 +35,7 @@ class Crew extends Model
     {
         static::creating(function (Crew $crew) {
             if (! $crew->crew_no) {
-                $last = static::withTrashed()->where('crew_no', 'like', 'CRW-%')->orderByDesc('crew_no')->value('crew_no');
-                $crew->crew_no = 'CRW-'.str_pad((string) ((int) substr((string) $last, 4) + 1), 5, '0', STR_PAD_LEFT);
+                $crew->crew_no = \App\Support\SeafarerNumber::next();
             }
         });
     }

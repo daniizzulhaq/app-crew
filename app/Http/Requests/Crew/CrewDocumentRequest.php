@@ -13,6 +13,14 @@ class CrewDocumentRequest extends FormRequest
         return $this->user()->can('crews.edit');
     }
 
+    /** Jenis seumur hidup (tanpa masa berlaku): tanggal berlaku selalu dikosongkan. */
+    protected function prepareForValidation(): void
+    {
+        if (DocumentType::find($this->document_type_id)?->has_expiry === false) {
+            $this->merge(['expiry_date' => null]);
+        }
+    }
+
     public function rules(): array
     {
         $type = DocumentType::find($this->document_type_id);

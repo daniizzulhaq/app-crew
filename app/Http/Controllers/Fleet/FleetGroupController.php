@@ -36,7 +36,7 @@ class FleetGroupController extends Controller implements HasMiddleware
 
         return view('fleet.groups.index', [
             'fleets'     => $fleets,
-            'unassigned' => Vessel::whereNull('fleet_id')->where('status', '!=', 'sold')->orderBy('name')->get(),
+            'unassigned' => Vessel::whereNull('fleet_id')->active()->orderBy('name')->get(),
         ]);
     }
 

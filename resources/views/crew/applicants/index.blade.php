@@ -24,7 +24,7 @@
         <form method="GET" class="filter-bar">
             <input type="hidden" name="status" value="{{ request('status') }}">
             <div class="row g-2">
-                <div class="col-md-4"><input type="search" name="q" value="{{ request('q') }}" class="form-control form-control-sm" placeholder="{{ __('Nama, email, telepon…') }}"></div>
+                <div class="col-md-4"><input type="search" name="q" value="{{ request('q') }}" class="form-control form-control-sm" placeholder="{{ __('No. identitas, nama, email, telepon…') }}"></div>
                 <div class="col-md-3">
                     <select name="rank_id" class="form-select form-select-sm">
                         <option value="">{{ __('Semua rank') }}</option>
@@ -41,7 +41,7 @@
                 @forelse ($applicants as $a)
                     <tr>
                         <td><a href="{{ route('crew.applicants.show', $a) }}" class="fw-medium text-decoration-none">{{ $a->full_name }}</a>
-                            @if ($a->crew)<span class="small text-muted d-block">→ {{ $a->crew->crew_no }}</span>@endif</td>
+                            <span class="small text-muted d-block">{{ $a->crew_no }}@if ($a->crew) · {{ __('sudah jadi kru') }}@endif</span></td>
                         <td>{{ $a->appliedRank?->name }}</td>
                         <td class="small">{{ $a->phone }}<span class="d-block text-muted">{{ $a->email }}</span></td>
                         <td>{{ fdate($a->applied_at) }}</td>

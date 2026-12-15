@@ -89,6 +89,7 @@
                 <div class="card-header">{{ __('Data Pelamar') }}</div>
                 <div class="card-body">
                     <dl class="row small mb-0">
+                        <dt class="col-sm-4 text-muted fw-normal">{{ __('No. Identitas') }}</dt><dd class="col-sm-8"><span class="fw-semibold">{{ $applicant->crew_no ?? '—' }}</span></dd>
                         <dt class="col-sm-4 text-muted fw-normal">{{ __('Rank dilamar') }}</dt><dd class="col-sm-8">{{ $applicant->appliedRank?->name }}</dd>
                         <dt class="col-sm-4 text-muted fw-normal">{{ __('Tempat, Tgl Lahir') }}</dt><dd class="col-sm-8">{{ $applicant->birth_place ?: '—' }}, {{ fdate($applicant->birth_date) }}</dd>
                         <dt class="col-sm-4 text-muted fw-normal">{{ __('Kewarganegaraan') }}</dt><dd class="col-sm-8">{{ \App\Support\Options::translateValue($applicant->nationality?->nationality ?? '—') }}</dd>

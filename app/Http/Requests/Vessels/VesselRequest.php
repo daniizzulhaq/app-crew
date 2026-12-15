@@ -2,9 +2,11 @@
 
 namespace App\Http\Requests\Vessels;
 
+use App\Models\Vessel;
 use App\Support\Options;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class VesselRequest extends FormRequest
 {
@@ -29,6 +31,21 @@ class VesselRequest extends FormRequest
             'notes'           => ['nullable', 'string', 'max:2000'],
             'fleet_id'        => ['nullable', 'exists:fleets,id'],
         ];
+    }
+
+    /** Kapal tidak bisa dinonaktifkan selama masih ada penempatan kru yang aktif. */
+    public function after(): array
+    {
+        return [function (Validator $validator) {
+            $vessel = $this->route('vessel');
+            if ($this->input('status') !== 'inactive' || ! $vessel instanceof Vessel || $vessel->status === 'inactive') {
+                return;
+            }
+            $active = $vessel->assignments()->active()->count();
+            if ($active > 0) {
+                $validator->errors()->add('status', __('Kapal masih memiliki :value1 penempatan kru aktif (diajukan/disetujui/onboard). Selesaikan atau batalkan dulu sebelum menonaktifkan kapal.', ['value1' => $active]));
+            }
+        }];
     }
 
     public function attributes(): array

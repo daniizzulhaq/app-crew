@@ -114,8 +114,25 @@ class CrewRecordController extends Controller implements HasMiddleware
     {
         return match ($type) {
             'banks' => ['banks' => Bank::active()->orderBy('name')->pluck('name', 'id'), 'currencies' => Currency::active()->orderBy('code')->pluck('code', 'id')],
-            'documents' => ['documentTypes' => DocumentType::active()->orderBy('name')->pluck('name', 'id')],
-            'certificates' => ['certificateTypes' => CertificateType::active()->orderBy('name')->get()->mapWithKeys(fn ($c) => [$c->id => $c->code.' - '.__($c->name)])],
+            'documents' => (function () {
+                $types = DocumentType::active()->orderBy('name')->get();
+
+                return [
+                    'documentTypes' => $types->pluck('name', 'id'),
+                    // Jenis seumur hidup: form menampilkan "Seumur Hidup" alih-alih tanggal berlaku
+                    'documentLifetime' => $types->reject->has_expiry->pluck('id')->values(),
+                ];
+            })(),
+            'certificates' => (function () {
+                $types = CertificateType::active()->orderBy('name')->get();
+
+                return [
+                    'certificateTypes' => $types->mapWithKeys(fn ($c) => [$c->id => $c->code.' - '.__($c->name)]),
+                    // Masa berlaku default (bulan) per jenis, untuk hitung otomatis "Berlaku Sampai" di form
+                    'certificateValidity' => $types->filter(fn ($c) => $c->has_expiry && $c->validity_months)->mapWithKeys(fn ($c) => [$c->id => $c->validity_months]),
+                    'certificateLifetime' => $types->reject->has_expiry->pluck('id')->values(),
+                ];
+            })(),
             'medicals' => ['clinics' => Vendor::ofType('medical_clinic')->pluck('name', 'id')],
             'sea-services' => [
                 'ranks' => Rank::active()->ordered()->get()->mapWithKeys(fn ($r) => [$r->id => "$r->code - $r->name"]),

@@ -13,6 +13,14 @@ class CrewCertificateRequest extends FormRequest
         return $this->user()->can('crews.edit');
     }
 
+    /** Jenis seumur hidup (tanpa masa berlaku): tanggal berlaku selalu dikosongkan. */
+    protected function prepareForValidation(): void
+    {
+        if (CertificateType::find($this->certificate_type_id)?->has_expiry === false) {
+            $this->merge(['expiry_date' => null]);
+        }
+    }
+
     public function rules(): array
     {
         $type = CertificateType::find($this->certificate_type_id);

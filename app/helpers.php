@@ -42,7 +42,7 @@ if (! function_exists('expiry_badge')) {
     function expiry_badge($date, bool $showDays = true): \Illuminate\Support\HtmlString
     {
         if (! $date) {
-            return new \Illuminate\Support\HtmlString('<span class="text-muted small">'.e(__('Tanpa masa berlaku')).'</span>');
+            return new \Illuminate\Support\HtmlString('<span class="text-muted small">'.e(__('Seumur Hidup')).'</span>');
         }
         $level = \App\Models\CrewDocument::expiryLevelFor($date);
         $days = (int) today()->diffInDays($date, false);

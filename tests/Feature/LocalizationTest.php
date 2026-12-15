@@ -130,8 +130,8 @@ class LocalizationTest extends TestCase
         $crew->medicals()->firstOrFail()->update(['expiry_date' => today()->subDay()]);
         $crew->load(['rank', 'nationality', 'families', 'documents.documentType', 'certificates.certificateType',
             'medicals.clinic', 'seaServices.rank', 'seaServices.vesselType', 'trainingParticipations.schedule.course']);
-        foreach (['id' => ['Kata Sandi', 'Tanpa Batas', 'Lembur Tetap', 'Pengingat Kedaluwarsa', 'Pemeriksaan Kesehatan'],
-            'en' => ['Reset Password', 'Unlimited', 'Fixed Overtime', 'Expiry Reminder', 'Medical']] as $locale => $labels) {
+        foreach (['id' => ['Kata Sandi', 'Seumur Hidup', 'Lembur Tetap', 'Pengingat Kedaluwarsa', 'Pemeriksaan Kesehatan'],
+            'en' => ['Reset Password', 'Lifetime', 'Fixed Overtime', 'Expiry Reminder', 'Medical']] as $locale => $labels) {
             app()->setLocale($locale);
             Carbon::setLocale($locale);
             $profile = view('pdf.crew-profile', compact('crew'))->render();

@@ -767,3 +767,9 @@ a.panel-symbol { padding: .4rem; border: 1px solid var(--c-line); border-radius:
 .auth-logo-badge { display: inline-grid; place-items: center; padding: 5px 8px; border-radius: 10px; background: #ffffff; flex-shrink: 0; }
 .auth-logo-badge img { display: block; width: 80px; height: 56px; object-fit: contain; }
 .btn-danger { --bs-btn-hover-bg: #bf0024; --bs-btn-hover-border-color: #bf0024; --bs-btn-active-bg: #a3001f; --bs-btn-active-border-color: #a3001f; }
+
+/* Input tanggal: input asli disembunyikan, tampilan "15 Jan 2024" (lihat enhanceDateInput di app.js) */
+.date-native { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; border: 0 !important; opacity: 0; pointer-events: none; }
+.date-display { cursor: pointer; background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236b7785' viewBox='0 0 16 16'%3e%3cpath d='M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z'/%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right .65rem center; background-size: 14px; padding-right: 2.1rem; }
+.date-display[readonly]:not(:disabled) { background-color: var(--bs-body-bg, #fff); }
+.date-display.is-invalid { background-image: none; }

@@ -83,7 +83,7 @@ class DemoDataSeeder extends Seeder
         WageScale::firstOrCreate(['rank_id' => $rank->id, 'principal_id' => $principal->id,
             'vessel_type_id' => $type->id], $wages + ['effective_date' => $signOn, 'is_active' => true]);
 
-        $crew = Crew::firstOrCreate(['crew_no' => 'CRW-00001'], [
+        $crew = Crew::firstOrCreate(['crew_no' => 'HPO-00001'], [
             'full_name' => 'Budi Pelaut (Contoh)', 'gender' => 'male', 'birth_place' => 'Jakarta',
             'birth_date' => '1995-01-15', 'nationality_id' => $country->id, 'rank_id' => $rank->id,
             'marital_status' => 'married', 'address' => 'Alamat contoh, Jakarta', 'city' => 'Jakarta',

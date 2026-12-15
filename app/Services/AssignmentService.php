@@ -25,6 +25,9 @@ class AssignmentService
     {
         $crew = Crew::findOrFail($data['crew_id']);
         $vessel = Vessel::findOrFail($data['vessel_id']);
+        if (! $vessel->isManaged()) {
+            throw ValidationException::withMessages(['vessel_id' => __('Kapal :value1 sudah tidak dikelola HPO (status :value2), tidak bisa menerima penempatan kru.', ['value1' => $vessel->name, 'value2' => \App\Support\Options::label('vessel_status', $vessel->status)])]);
+        }
 
         $result = $this->eligibility->check(
             $crew, (int) $data['rank_id'], $vessel->vessel_type_id,
@@ -55,6 +58,9 @@ class AssignmentService
     {
         $this->ensureStatus($assignment, ['proposed', 'approved']);
         $vessel = Vessel::findOrFail($data['vessel_id']);
+        if (! $vessel->isManaged()) {
+            throw ValidationException::withMessages(['vessel_id' => __('Kapal :value1 sudah tidak dikelola HPO (status :value2), tidak bisa menerima penempatan kru.', ['value1' => $vessel->name, 'value2' => \App\Support\Options::label('vessel_status', $vessel->status)])]);
+        }
 
         $result = $this->eligibility->check(
             $assignment->crew, (int) $data['rank_id'], $vessel->vessel_type_id,

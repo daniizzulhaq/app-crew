@@ -138,11 +138,268 @@ function initQuickSearch() {
     });
 }
 
+/* ---------------------------------------------------------------
+ * Tampilan tanggal dengan nama bulan (mis. "15 Jan 2024").
+ * Input date/datetime-local asli tetap ada (disembunyikan) dan tetap
+ * mengirim nilai Y-m-d; di atasnya ditampilkan teks berformat yang
+ * membuka kalender bawaan browser saat diklik.
+ * ------------------------------------------------------------- */
+const monthNames = (document.documentElement.lang || 'id').toLowerCase().startsWith('en')
+    ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    : ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+function formatDateValue(value, withTime) {
+    if (!value) return '';
+    const [datePart, timePart] = value.split('T');
+    const [y, m, d] = datePart.split('-').map(Number);
+    if (!y || !m || !d) return value;
+    let text = `${String(d).padStart(2, '0')} ${monthNames[m - 1]} ${y}`;
+    if (withTime && timePart) text += ` ${timePart.slice(0, 5)}`;
+    return text;
+}
+function enhanceDateInput(input) {
+    if (input.dataset.dateEnhanced || typeof input.showPicker !== 'function') return;
+    input.dataset.dateEnhanced = '1';
+    const withTime = input.type === 'datetime-local';
+
+    const display = document.createElement('input');
+    display.type = 'text';
+    display.readOnly = true;
+    display.className = `${input.className} date-display`;
+    display.placeholder = withTime ? 'dd Mmm yyyy hh:mm' : 'dd Mmm yyyy';
+    if (input.getAttribute('aria-label')) display.setAttribute('aria-label', input.getAttribute('aria-label'));
+    if (input.title) display.title = input.title;
+    input.classList.add('date-native');
+    input.tabIndex = -1;
+    input.after(display);
+    input._dateDisplay = display;
+
+    const sync = () => {
+        display.value = formatDateValue(input.value, withTime);
+        display.disabled = input.disabled;
+        display.classList.toggle('d-none', input.classList.contains('d-none'));
+        display.classList.toggle('is-invalid', input.classList.contains('is-invalid'));
+    };
+    const open = () => {
+        if (input.disabled) return;
+        try { input.showPicker(); } catch { input.focus(); }
+    };
+    display.addEventListener('click', open);
+    display.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); open(); }
+        if ((e.key === 'Backspace' || e.key === 'Delete') && !input.required) {
+            e.preventDefault();
+            input.value = '';
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    });
+    // Klik label (for=id) memfokuskan input asli: alihkan ke tampilan
+    input.addEventListener('focus', () => display.focus());
+    input.addEventListener('input', sync);
+    input.addEventListener('change', sync);
+    input.addEventListener('date:sync', sync);
+    // Perubahan atribut (disabled/class) dari script lain ikut tersinkron
+    new MutationObserver(sync).observe(input, { attributes: true, attributeFilter: ['disabled', 'class'] });
+    sync();
+}
+function initDateInputs(root = document) {
+    root.querySelectorAll('input[type="date"], input[type="datetime-local"]').forEach(enhanceDateInput);
+}
+// Input tanggal yang ditambahkan belakangan (mis. baris pengalaman) ikut ditingkatkan
+function watchDateInputs() {
+    new MutationObserver((mutations) => {
+        mutations.forEach((m) => m.addedNodes.forEach((node) => {
+            if (node.nodeType !== 1) return;
+            if (node.matches?.('input[type="date"], input[type="datetime-local"]')) enhanceDateInput(node);
+            else initDateInputs(node);
+        }));
+    }).observe(document.body, { childList: true, subtree: true });
+}
+
+/* ---------------------------------------------------------------
+ * Masa berlaku dokumen/sertifikat/medical ([data-validity]):
+ * "Berlaku Sampai" = tanggal terbit + masa berlaku − 1 hari.
+ * Masa berlaku diisi otomatis dari jenis sertifikat (data-validity-map,
+ * dalam bulan) dan tetap bisa diubah; tanggal hasil tetap bisa diedit manual.
+ * ------------------------------------------------------------- */
+function addPeriod(isoDate, length, unit) {
+    const [y, m, d] = isoDate.split('-').map(Number);
+    if (!y || !m || !d) return null;
+    const months = unit === 'months' ? length : length * 12;
+    const target = new Date(Date.UTC(y, m - 1 + months, 1));
+    const lastDay = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
+    target.setUTCDate(Math.min(d, lastDay));
+    target.setUTCDate(target.getUTCDate() - 1);
+    return target.toISOString().slice(0, 10);
+}
+function initValidity() {
+    document.querySelectorAll('[data-validity]').forEach((box) => {
+        const field = (name) => box.querySelector(`[name="${name}"]`);
+        const from = field(box.dataset.validityFrom || 'issue_date');
+        const expiry = field('expiry_date');
+        const length = field('validity_length');
+        const unit = field('validity_unit');
+        const type = box.dataset.validityType ? field(box.dataset.validityType) : null;
+        if (!from || !expiry || !length || !unit) return;
+
+        let map = {};
+        try { map = JSON.parse(box.dataset.validityMap || '{}') || {}; } catch { map = {}; }
+
+        const recalc = () => {
+            const n = parseInt(length.value, 10);
+            if (!from.value || !n || n < 1) return;
+            const result = addPeriod(from.value, n, unit.value);
+            if (result) { expiry.value = result; expiry.dispatchEvent(new Event('date:sync')); }
+        };
+        const applyTypeDefault = (andRecalc) => {
+            const months = parseInt(map[type?.value] ?? box.dataset.validityDefault, 10);
+            if (!months) return;
+            if (months % 12 === 0) { length.value = months / 12; unit.value = 'years'; }
+            else { length.value = months; unit.value = 'months'; }
+            if (andRecalc) recalc();
+        };
+
+        // Jenis seumur hidup (data-validity-lifetime): ganti input masa berlaku & tanggal
+        // berlaku dengan teks "Seumur Hidup" (input asli dinonaktifkan agar tidak terkirim).
+        let lifetimeIds = [];
+        try { lifetimeIds = (JSON.parse(box.dataset.validityLifetime || '[]') || []).map(String); } catch { lifetimeIds = []; }
+        const lifetimeLabel = box.dataset.validityLifetimeLabel || 'Lifetime';
+        const lengthGroup = length.closest('.input-group') || length;
+        const makeBadge = (anchor) => {
+            const el = document.createElement('input');
+            el.type = 'text';
+            el.className = 'form-control d-none';
+            el.value = lifetimeLabel;
+            el.readOnly = true;
+            el.tabIndex = -1;
+            anchor.after(el);
+            return el;
+        };
+        const lengthBadge = makeBadge(lengthGroup);
+        const expiryBadge = makeBadge(expiry);
+        const isLifetime = () => !!type && lifetimeIds.includes(String(type.value));
+        const applyLifetime = () => {
+            const on = isLifetime();
+            [lengthGroup, expiry].forEach((el) => el.classList.toggle('d-none', on));
+            [lengthBadge, expiryBadge].forEach((el) => el.classList.toggle('d-none', !on));
+            [expiry, length, unit].forEach((el) => { el.disabled = on; });
+            if (on) { expiry.value = ''; length.value = ''; }
+            expiry.dispatchEvent(new Event('date:sync'));
+            return on;
+        };
+
+        // Saat form dibuka: isi masa berlaku dari jenis, tanpa menimpa tanggal yang sudah ada
+        if (!applyLifetime() && !length.value) applyTypeDefault(!expiry.value);
+
+        type?.addEventListener('change', () => {
+            if (!applyLifetime()) applyTypeDefault(true);
+        });
+        [from, length, unit].forEach((el) => {
+            el.addEventListener('change', recalc);
+            el.addEventListener('input', recalc);
+        });
+    });
+}
+
+/* ---------------------------------------------------------------
+ * Ganti bahasa tanpa kehilangan isian form.
+ * Tombol bahasa memuat ulang halaman, jadi isian form POST yang sudah
+ * diubah disimpan sementara (sessionStorage) lalu dipulihkan setelah
+ * halaman tampil dalam bahasa baru. File upload tidak bisa dipulihkan.
+ * ------------------------------------------------------------- */
+const DRAFT_KEY = 'formDraft';
+const draftSkip = (el) => !el.name || el.disabled || ['_token', '_method'].includes(el.name)
+    || ['file', 'password', 'submit', 'button', 'reset'].includes(el.type);
+const draftForms = () => [...document.querySelectorAll('form')].filter((f) => (f.getAttribute('method') || 'get').toLowerCase() === 'post');
+const draftFormKey = (form, index) => `${form.getAttribute('action') || ''}#${index}`;
+function showToast(message, type = 'info') {
+    const stack = document.getElementById('toastStack');
+    if (!stack) return;
+    const el = document.createElement('div');
+    el.className = `app-toast toast-${type}`;
+    el.setAttribute('role', 'status');
+    el.innerHTML = `<i class="bi bi-info-circle-fill toast-ico"></i><div>${esc(message)}</div><button type="button" class="btn-close" data-toast-close aria-label="Close"></button>`;
+    stack.append(el);
+    el.querySelector('[data-toast-close]').addEventListener('click', () => closeToast(el));
+    setTimeout(() => closeToast(el), 8000);
+}
+function initFormDrafts() {
+    // Tandai form yang sudah diisi/diubah pengguna
+    draftForms().forEach((form) => {
+        const mark = (e) => { if (e.isTrusted) form.dataset.dirty = '1'; };
+        form.addEventListener('input', mark);
+        form.addEventListener('change', mark);
+    });
+
+    // Simpan isian sebelum pindah bahasa
+    document.querySelectorAll('.lang-switch a').forEach((link) => {
+        link.addEventListener('click', () => {
+            const forms = {};
+            draftForms().forEach((form, i) => {
+                if (form.dataset.dirty !== '1') return;
+                const fields = [];
+                let hadFile = false;
+                [...form.elements].forEach((el) => {
+                    if (el.type === 'file' && el.files?.length) hadFile = true;
+                    if (draftSkip(el)) return;
+                    if (el.type === 'checkbox' || el.type === 'radio') fields.push({ n: el.name, v: el.value, c: el.checked });
+                    else if (el.multiple) fields.push({ n: el.name, m: [...el.selectedOptions].map((o) => o.value) });
+                    else fields.push({ n: el.name, v: el.value });
+                });
+                forms[draftFormKey(form, i)] = { fields, hadFile, modal: form.closest('.modal')?.id || null };
+            });
+            if (Object.keys(forms).length) {
+                sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ path: location.pathname + location.search, at: Date.now(), forms }));
+            }
+        });
+    });
+
+    // Pulihkan setelah halaman dimuat ulang (maks. 10 menit, halaman yang sama)
+    let draft = null;
+    try { draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null'); } catch { draft = null; }
+    sessionStorage.removeItem(DRAFT_KEY);
+    if (!draft || draft.path !== location.pathname + location.search || Date.now() - draft.at > 10 * 60 * 1000) return;
+
+    let restored = false;
+    let hadFile = false;
+    draftForms().forEach((form, i) => {
+        const saved = draft.forms[draftFormKey(form, i)];
+        if (!saved) return;
+        // Beri kesempatan script halaman membuat ulang baris dinamis
+        form.dispatchEvent(new CustomEvent('draft:restore', { detail: { fields: saved.fields } }));
+        const used = {};
+        saved.fields.forEach((f) => {
+            const candidates = [...form.elements].filter((el) => el.name === f.n && !draftSkip(el));
+            let el;
+            if ('c' in f) el = candidates.find((c) => c.value === f.v && (c.type === 'checkbox' || c.type === 'radio'));
+            else { used[f.n] = (used[f.n] ?? -1) + 1; el = candidates.filter((c) => c.type !== 'checkbox' && c.type !== 'radio')[used[f.n]]; }
+            if (!el) return;
+            if ('c' in f) el.checked = f.c;
+            else if (f.m) [...el.options].forEach((o) => { o.selected = f.m.includes(o.value); });
+            else el.value = f.v;
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        form.dataset.dirty = '1';
+        restored = true;
+        hadFile = hadFile || saved.hadFile;
+        if (saved.modal && window.bootstrap) {
+            const modalEl = document.getElementById(saved.modal);
+            if (modalEl) bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        }
+    });
+    if (restored) showToast(hadFile ? `${t('draftRestored')} ${t('draftFileReselect')}` : t('draftRestored'));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    initDateInputs();
+    watchDateInputs();
+    initValidity();
     initToasts();
     initConfirm();
     initSubmitLoading();
     initQuickSearch();
+    initFormDrafts();
 
     document.querySelectorAll('[data-priority-filter]').forEach((button) => {
         button.addEventListener('click', () => {

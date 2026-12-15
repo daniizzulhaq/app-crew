@@ -21,8 +21,10 @@ class ApplicantConversionService
                 if (! $applicant->canConvert()) {
                     throw ValidationException::withMessages(['applicant' => __('Hanya pelamar berstatus Diterima yang belum dikonversi yang dapat dijadikan crew.')]);
                 }
+                // Nomor identitas HPO pelamar dibawa ke profil kru
+                $crewNo = $applicant->crew_no && ! Crew::withTrashed()->where('crew_no', $applicant->crew_no)->exists() ? $applicant->crew_no : null;
                 $crew = Crew::create([
-                    'full_name' => $applicant->full_name, 'email' => $applicant->email, 'phone' => $applicant->phone,
+                    'crew_no' => $crewNo, 'full_name' => $applicant->full_name, 'email' => $applicant->email, 'phone' => $applicant->phone,
                     'birth_date' => $applicant->birth_date, 'birth_place' => $applicant->birth_place,
                     'nationality_id' => $applicant->nationality_id, 'address' => $applicant->address,
                     'rank_id' => $applicant->applied_rank_id, 'status' => 'standby', 'joined_at' => today(),

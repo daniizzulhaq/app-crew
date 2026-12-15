@@ -68,6 +68,52 @@ class BusinessRulesTest extends TestCase
             'basic_wage' => 1000, 'fixed_overtime' => 300, 'leave_pay' => 150, 'other_allowance' => 50, 'effective_date' => today()->subYear(), 'is_active' => true]);
     }
 
+    public function test_lifetime_document_and_certificate_types_store_no_expiry_date(): void
+    {
+        $crew = Crew::create(['full_name' => 'Seumur Hidup', 'gender' => 'male', 'birth_date' => '1990-01-01', 'rank_id' => $this->rank->id, 'status' => 'standby']);
+        $docType = DocumentType::create(['code' => 'LIFE-DOC', 'name' => 'Dokumen Seumur Hidup', 'has_expiry' => false, 'is_active' => true]);
+        $certType = CertificateType::create(['code' => 'LIFE-CERT', 'name' => 'Sertifikat Seumur Hidup', 'category' => 'other', 'has_expiry' => false, 'is_active' => true]);
+
+        $this->actingAs($this->crewing);
+        $this->post(route('crew.records.store', [$crew, 'documents']), [
+            'document_type_id' => $docType->id, 'number' => 'D-1', 'issue_date' => '2020-01-15', 'expiry_date' => '2030-01-14',
+        ])->assertSessionHasNoErrors();
+        $this->post(route('crew.records.store', [$crew, 'certificates']), [
+            'certificate_type_id' => $certType->id, 'number' => 'C-1', 'issue_date' => '2020-01-15', 'expiry_date' => '2030-01-14',
+        ])->assertSessionHasNoErrors();
+
+        $this->assertNull(CrewDocument::where('number', 'D-1')->firstOrFail()->expiry_date);
+        $this->assertNull(CrewCertificate::where('number', 'C-1')->firstOrFail()->expiry_date);
+        $this->assertStringContainsString('Seumur Hidup', (string) expiry_badge(null));
+    }
+
+    public function test_inactive_vessel_is_unmanaged_and_blocks_new_assignments(): void
+    {
+        $admin = User::where('email', 'admin@crewing.test')->first();
+        $vesselData = fn (string $status) => [
+            'name' => $this->vessel->name, 'imo_number' => $this->vessel->imo_number, 'vessel_type_id' => $this->vessel->vessel_type_id,
+            'principal_id' => $this->vessel->principal_id, 'gt' => 20000, 'status' => $status,
+        ];
+
+        // Masih ada penempatan aktif: tidak bisa dinonaktifkan
+        $crew = $this->eligibleCrew();
+        $this->actingAs($this->crewing)->post(route('services.assignments.store'), $this->payload($crew))->assertRedirect();
+        $this->actingAs($admin)->put(route('vessels.vessels.update', $this->vessel), $vesselData('inactive'))->assertSessionHasErrors('status');
+        $this->assertSame('active', $this->vessel->fresh()->status);
+
+        // Setelah penempatan dibatalkan: bisa dinonaktifkan
+        Assignment::query()->update(['status' => 'cancelled']);
+        $this->actingAs($admin)->put(route('vessels.vessels.update', $this->vessel), $vesselData('inactive'))->assertSessionHasNoErrors();
+        $vessel = $this->vessel->fresh();
+        $this->assertSame('inactive', $vessel->status);
+        $this->assertFalse($vessel->isManaged());
+        $this->assertFalse(Vessel::active()->whereKey($vessel->id)->exists());
+
+        // Kapal nonaktif tidak bisa menerima penempatan baru
+        $this->actingAs($this->crewing)->post(route('services.assignments.store'), $this->payload($crew))->assertSessionHasErrors('vessel_id');
+        $this->assertSame(0, Assignment::where('status', 'proposed')->count());
+    }
+
     /** Crew yang memenuhi semua syarat untuk AB di Bulk Carrier. */
     protected function eligibleCrew(array $attrs = []): Crew
     {
@@ -410,7 +456,7 @@ class BusinessRulesTest extends TestCase
         $sign = ['sign_on_date' => today()->toDateString(), 'sign_on_port_id' => Port::first()->id];
         $this->actingAs($this->crewing)->post(route('services.sign.on', $assignment), $sign)->assertSessionHasErrors('eligibility');
         $this->assertContains(__('Medical berlaku s/d :value1 (sebelum rencana sign off).', [
-            'value1' => $crew->latestMedical->expiry_date->format('d/m/Y'),
+            'value1' => $crew->latestMedical->expiry_date->translatedFormat('d M Y'),
         ]), session('errors')->get('eligibility'));
         $crew->update(['status' => 'blacklisted']);
         $this->post(route('services.sign.on', $assignment), $sign)->assertSessionHasErrors('eligibility');

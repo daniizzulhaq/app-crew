@@ -107,9 +107,21 @@ class Vessel extends Model
         return $this->hasMany(Assignment::class)->where('status', 'onboard');
     }
 
+    /**
+     * Status kapal yang tidak lagi dikelola HPO: Dijual, atau Nonaktif
+     * (HPO sudah tidak mengelola/memasok kru ke kapal tersebut).
+     */
+    public const UNMANAGED_STATUSES = ['sold', 'inactive'];
+
+    /** Kapal yang masih dikelola HPO (bisa menerima penempatan kru). */
     public function scopeActive(Builder $q): Builder
     {
-        return $q->where('status', '!=', 'sold');
+        return $q->whereNotIn('status', self::UNMANAGED_STATUSES);
+    }
+
+    public function isManaged(): bool
+    {
+        return ! in_array($this->status, self::UNMANAGED_STATUSES, true);
     }
 
     /**

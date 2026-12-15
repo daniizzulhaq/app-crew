@@ -30,7 +30,7 @@
                 @forelse ($logs as $log)
                     @php $attrs = $log->properties['attributes'] ?? $log->properties['old'] ?? []; @endphp
                     <div class="small mb-1">
-                        <span class="text-muted">{{ $log->created_at->format('d/m/Y H:i') }}</span> ·
+                        <span class="text-muted">{{ $log->created_at->translatedFormat('d M Y H:i') }}</span> ·
                         {{ $log->causer?->name ?? __('Sistem') }} —
                         @if ($log->subject_type === \App\Models\VesselPic::class)
                             {{ __('PIC') }} {{ \App\Support\Options::label('pic_role', $attrs['role'] ?? null) }}

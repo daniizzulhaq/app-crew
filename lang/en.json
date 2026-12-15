@@ -2087,5 +2087,17 @@
     "Berkas pelamar tidak ditemukan. Unggah ulang berkas sebelum dijadikan kru.": "An applicant file is missing. Upload it again before converting to crew.",
     "Pelamar berhasil dijadikan kru :value1. Dokumen dan sertifikat ikut disalin ke profil kru.": "Applicant converted to crew :value1. Documents and certificates were copied to the crew profile.",
     "Data berhasil disimpan.": "Record saved successfully.",
-    "Data berhasil dihapus.": "Record deleted successfully."
+    "Data berhasil dihapus.": "Record deleted successfully.",
+    "mis. 5": "e.g. 5",
+    "Satuan masa berlaku": "Validity unit",
+    "Tanggal berlaku sampai dihitung otomatis": "Expiry date is calculated automatically",
+    "Seumur Hidup": "Lifetime",
+    "No. Identitas": "ID No.",
+    "sudah jadi kru": "converted to crew",
+    "No. identitas, nama, email, telepon…": "ID no., name, email, phone…",
+    "Pelamar berhasil ditambahkan dengan nomor identitas :value1.": "Applicant added with ID number :value1.",
+    "Isian form yang belum disimpan sudah dipulihkan.": "Your unsaved form entries have been restored.",
+    "File yang tadi dipilih perlu diunggah ulang.": "Please re-select the file you chose earlier.",
+    "Kapal :value1 sudah tidak dikelola HPO (status :value2), tidak bisa menerima penempatan kru.": "Vessel :value1 is no longer managed by HPO (status :value2) and cannot receive crew assignments.",
+    "Kapal masih memiliki :value1 penempatan kru aktif (diajukan/disetujui/onboard). Selesaikan atau batalkan dulu sebelum menonaktifkan kapal.": "The vessel still has :value1 active crew assignment(s) (proposed/approved/onboard). Complete or cancel them before deactivating the vessel."
 }

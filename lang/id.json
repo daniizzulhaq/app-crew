@@ -986,5 +986,17 @@
     "· sign off": "· turun kapal",
     "· sign on": "· naik kapal",
     "· upload baru untuk mengganti": "· unggah baru untuk mengganti",
-    "— Pilih role —": "— Pilih peran —"
+    "— Pilih role —": "— Pilih peran —",
+    "mis. 5": "mis. 5",
+    "Satuan masa berlaku": "Satuan masa berlaku",
+    "Tanggal berlaku sampai dihitung otomatis": "Tanggal berlaku sampai dihitung otomatis",
+    "Seumur Hidup": "Seumur Hidup",
+    "No. Identitas": "No. Identitas",
+    "sudah jadi kru": "sudah jadi kru",
+    "No. identitas, nama, email, telepon…": "No. identitas, nama, email, telepon…",
+    "Pelamar berhasil ditambahkan dengan nomor identitas :value1.": "Pelamar berhasil ditambahkan dengan nomor identitas :value1.",
+    "Isian form yang belum disimpan sudah dipulihkan.": "Isian form yang belum disimpan sudah dipulihkan.",
+    "File yang tadi dipilih perlu diunggah ulang.": "File yang tadi dipilih perlu diunggah ulang.",
+    "Kapal :value1 sudah tidak dikelola HPO (status :value2), tidak bisa menerima penempatan kru.": "Kapal :value1 sudah tidak dikelola HPO (status :value2), tidak bisa menerima penempatan kru.",
+    "Kapal masih memiliki :value1 penempatan kru aktif (diajukan/disetujui/onboard). Selesaikan atau batalkan dulu sebelum menonaktifkan kapal.": "Kapal masih memiliki :value1 penempatan kru aktif (diajukan/disetujui/onboard). Selesaikan atau batalkan dulu sebelum menonaktifkan kapal."
 }

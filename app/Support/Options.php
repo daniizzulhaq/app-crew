@@ -22,7 +22,7 @@ class Options
             'training_center' => 'Training Center', 'other' => 'Lainnya',
         ],
         'vessel_status' => [
-            'active' => 'Aktif', 'docking' => 'Docking', 'laid_up' => 'Laid Up', 'sold' => 'Dijual',
+            'active' => 'Aktif', 'docking' => 'Docking', 'laid_up' => 'Laid Up', 'sold' => 'Dijual', 'inactive' => 'Nonaktif',
         ],
         'crew_status' => [
             'standby' => 'Standby', 'onboard' => 'Onboard', 'leave' => 'Cuti', 'inactive' => 'Nonaktif', 'blacklisted' => 'Blacklist',
@@ -83,12 +83,12 @@ class Options
             'technical_superintendent' => 'Technical Superintendent', 'marine_superintendent' => 'Marine Superintendent', 'other' => 'Lainnya',
         ],
         'expiry_level' => [
-            'expired' => 'Expired', 'critical' => 'Segera Expired', 'warning' => 'Akan Expired', 'valid' => 'Berlaku', 'none' => 'Tanpa Masa Berlaku',
+            'expired' => 'Expired', 'critical' => 'Segera Expired', 'warning' => 'Akan Expired', 'valid' => 'Berlaku', 'none' => 'Seumur Hidup',
         ],
     ];
 
     public const COLORS = [
-        'vessel_status'      => ['active' => 'success', 'docking' => 'warning', 'laid_up' => 'secondary', 'sold' => 'dark'],
+        'vessel_status'      => ['active' => 'success', 'docking' => 'warning', 'laid_up' => 'secondary', 'sold' => 'dark', 'inactive' => 'secondary'],
         'crew_status'        => ['standby' => 'success', 'onboard' => 'primary', 'leave' => 'info', 'inactive' => 'secondary', 'blacklisted' => 'danger'],
         'applicant_status'   => ['new' => 'secondary', 'selection' => 'info', 'interview' => 'primary', 'accepted' => 'success', 'rejected' => 'danger'],
         'medical_result'     => ['fit' => 'success', 'fit_with_restriction' => 'warning', 'unfit' => 'danger'],

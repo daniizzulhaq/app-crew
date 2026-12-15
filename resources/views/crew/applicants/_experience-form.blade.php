@@ -106,6 +106,17 @@
         if (rows.children.length >= maxRows) return notice(texts.limit, true);
         addRow().querySelector('input').focus();
     });
+    // Ganti bahasa di tengah pengisian: susun ulang baris pengalaman dari draft
+    container.closest('form')?.addEventListener('draft:restore', event => {
+        const entries = {};
+        event.detail.fields.forEach(({n, v}) => {
+            const match = /^experience_entries\[(\d+)\]\[(\w+)\]$/.exec(n);
+            if (match) (entries[match[1]] ??= {})[match[2]] = v;
+        });
+        rows.replaceChildren();
+        Object.values(entries).slice(0, maxRows).forEach(entry => addRow(entry));
+        updateEmpty();
+    });
     rows.addEventListener('click', event => {
         const remove = event.target.closest('[data-remove-experience]');
         if (remove) { remove.closest('tr').remove(); updateEmpty(); }

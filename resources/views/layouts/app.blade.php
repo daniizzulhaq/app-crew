@@ -77,6 +77,8 @@
             vessels: @json(__('Kapal')),
             seeAll: @json(__('Lihat semua hasil crew untuk')),
             confirmDefault: @json(__('Tindakan ini tidak bisa dibatalkan.')),
+            draftRestored: @json(__('Isian form yang belum disimpan sudah dipulihkan.')),
+            draftFileReselect: @json(__('File yang tadi dipilih perlu diunggah ulang.')),
         },
     };
 </script>

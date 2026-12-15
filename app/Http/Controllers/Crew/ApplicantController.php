@@ -34,7 +34,7 @@ class ApplicantController extends Controller implements HasMiddleware
     {
         $applicants = Applicant::query()
             ->with(['appliedRank', 'crew'])
-            ->when($request->q, fn ($q, $s) => $q->where(fn ($w) => $w->where('full_name', 'like', "%$s%")->orWhere('email', 'like', "%$s%")->orWhere('phone', 'like', "%$s%")))
+            ->when($request->q, fn ($q, $s) => $q->where(fn ($w) => $w->where('full_name', 'like', "%$s%")->orWhere('crew_no', 'like', "%$s%")->orWhere('email', 'like', "%$s%")->orWhere('phone', 'like', "%$s%")))
             ->when($request->status, fn ($q, $v) => $q->where('status', $v))
             ->when($request->rank_id, fn ($q, $v) => $q->where('applied_rank_id', $v))
             ->latest('applied_at')->paginate(20)->withQueryString();
@@ -62,7 +62,7 @@ class ApplicantController extends Controller implements HasMiddleware
         }
         $applicant = Applicant::create($data + ['status' => 'new']);
 
-        return redirect()->route('crew.applicants.show', $applicant)->with('success', __('Pelamar berhasil ditambahkan.'));
+        return redirect()->route('crew.applicants.show', $applicant)->with('success', __('Pelamar berhasil ditambahkan dengan nomor identitas :value1.', ['value1' => $applicant->crew_no]));
     }
 
     public function show(Request $request, Applicant $applicant): View

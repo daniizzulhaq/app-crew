@@ -40,7 +40,7 @@ class VesselPicController extends Controller implements HasMiddleware
             ->orderBy('name')->get();
 
         $users = FleetGroupController::eligibleUsers();
-        $allVessels = Vessel::with(['fleet', 'pics'])->where('status', '!=', 'sold')->get();
+        $allVessels = Vessel::with(['fleet', 'pics'])->active()->get();
 
         // Ringkasan per orang: kapal yang dipegang (via fleet maupun PIC)
         $people = $users->map(function (User $u) use ($allVessels) {

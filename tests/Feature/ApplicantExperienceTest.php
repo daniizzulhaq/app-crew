@@ -168,4 +168,20 @@ class ApplicantExperienceTest extends TestCase
         $this->assertStringContainsString('Legacy experience', $notes);
         $this->assertStringContainsString('MV Test | Bulk Carrier | Test Shipping | AB | 20000/35000 | 2025-01-02 | 2025-07-02', $notes);
     }
+
+    public function test_applicant_gets_hpo_number_on_input_and_keeps_it_as_crew(): void
+    {
+        $first = Applicant::create($this->payload());
+        $second = Applicant::create($this->payload(['status' => 'accepted']));
+        $this->assertMatchesRegularExpression('/^HPO-\d{5}$/', $first->crew_no);
+        $this->assertSame(\App\Support\SeafarerNumber::sequence($first->crew_no) + 1, \App\Support\SeafarerNumber::sequence($second->crew_no));
+
+        // Nomor yang sama dipakai setelah dijadikan kru
+        $this->post(route('crew.applicants.convert', $second))->assertRedirect();
+        $this->assertSame($second->crew_no, $second->fresh()->crew->crew_no);
+
+        // Kru yang ditambah langsung melanjutkan urutan yang sama (tidak bentrok)
+        $crew = \App\Models\Crew::create(['full_name' => 'Langsung', 'gender' => 'male', 'status' => 'standby']);
+        $this->assertSame(\App\Support\SeafarerNumber::sequence($second->crew_no) + 1, \App\Support\SeafarerNumber::sequence($crew->crew_no));
+    }
 }

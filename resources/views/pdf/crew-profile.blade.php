@@ -11,7 +11,7 @@
                 <table class="kv" width="100%">
                     <tr><td class="k">{{ __('Nama lengkap') }}</td><td class="bold">{{ $crew->full_name }}</td></tr>
                     <tr><td class="k">{{ __('Rank') }}</td><td>{{ $crew->rank?->code }} - {{ \App\Support\Options::translateValue($crew->rank?->name) }}</td></tr>
-                    <tr><td class="k">{{ __('Tempat, tgl lahir') }}</td><td>{{ $crew->birth_place }}, {{ $crew->birth_date?->format('d/m/Y') }} ({{ $crew->age }} {{ __('th)') }}</td></tr>
+                    <tr><td class="k">{{ __('Tempat, tgl lahir') }}</td><td>{{ $crew->birth_place }}, {{ $crew->birth_date?->translatedFormat('d M Y') }} ({{ $crew->age }} {{ __('th)') }}</td></tr>
                     <tr><td class="k">{{ __('Kewarganegaraan') }}</td><td>{{ \App\Support\Options::translateValue($crew->nationality?->nationality) }}</td></tr>
                     <tr><td class="k">{{ __('Status pernikahan') }}</td><td>{{ $o::label('marital_status', $crew->marital_status) }}</td></tr>
                     <tr><td class="k">{{ __('Alamat') }}</td><td>{{ $crew->address }} {{ $crew->city }}</td></tr>
@@ -32,7 +32,7 @@
         <thead><tr><th>{{ __('Jenis') }}</th><th>{{ __('Nomor') }}</th><th>{{ __('Tempat Terbit') }}</th><th>{{ __('Terbit') }}</th><th>{{ __('Berlaku s/d') }}</th></tr></thead>
         <tbody>
         @forelse ($crew->documents as $d)
-            <tr><td>{{ __($d->documentType->name) }}</td><td>{{ $d->number }}</td><td>{{ $d->issue_place }}</td><td>{{ $d->issue_date?->format('d/m/Y') }}</td><td>{{ $d->expiry_date?->format('d/m/Y') ?? '-' }}</td></tr>
+            <tr><td>{{ __($d->documentType->name) }}</td><td>{{ $d->number }}</td><td>{{ $d->issue_place }}</td><td>{{ $d->issue_date?->translatedFormat('d M Y') }}</td><td>{{ $d->expiry_date?->translatedFormat('d M Y') ?? __('Seumur Hidup') }}</td></tr>
         @empty <tr><td colspan="5" class="muted">-</td></tr> @endforelse
         </tbody>
     </table>
@@ -42,14 +42,14 @@
         <thead><tr><th>{{ __('Sertifikat') }}</th><th>{{ __('Nomor') }}</th><th>{{ __('Penerbit') }}</th><th>{{ __('Terbit') }}</th><th>{{ __('Berlaku s/d') }}</th></tr></thead>
         <tbody>
         @forelse ($crew->certificates->sortBy('certificateType.name') as $c)
-            <tr><td>{{ __($c->certificateType->name) }}</td><td>{{ $c->number }}</td><td>{{ $c->issuer }}</td><td>{{ $c->issue_date?->format('d/m/Y') }}</td><td>{{ $c->expiry_date?->format('d/m/Y') ?? __('Unlimited') }}</td></tr>
+            <tr><td>{{ __($c->certificateType->name) }}</td><td>{{ $c->number }}</td><td>{{ $c->issuer }}</td><td>{{ $c->issue_date?->translatedFormat('d M Y') }}</td><td>{{ $c->expiry_date?->translatedFormat('d M Y') ?? __('Seumur Hidup') }}</td></tr>
         @empty <tr><td colspan="5" class="muted">-</td></tr> @endforelse
         </tbody>
     </table>
 
     <h2>{{ __('Medical') }}</h2>
     @php $m = $crew->medicals->sortByDesc('exam_date')->first(); @endphp
-    <p>{{ $m ? $o::label('medical_result', $m->result).' · '.($m->clinic?->name ?? '-').__(' · periksa ').$m->exam_date->format('d/m/Y').__(' · berlaku s/d ').$m->expiry_date->format('d/m/Y') : '-' }}</p>
+    <p>{{ $m ? $o::label('medical_result', $m->result).' · '.($m->clinic?->name ?? '-').__(' · periksa ').$m->exam_date->translatedFormat('d M Y').__(' · berlaku s/d ').$m->expiry_date->translatedFormat('d M Y') : '-' }}</p>
 
     <h2>{{ __('Riwayat Berlayar') }}</h2>
     <table class="grid">
@@ -57,7 +57,7 @@
         <tbody>
         @forelse ($crew->seaServices->sortByDesc('sign_on_date') as $s)
             <tr><td>{{ $s->vessel_name }}</td><td>{{ \App\Support\Options::translateValue($s->vesselType?->name) }}</td><td class="right">{{ $s->gt ? number_format($s->gt) : '' }}</td><td>{{ $s->company_name }}</td><td>{{ $s->rank?->code }}</td>
-                <td>{{ $s->sign_on_date->format('d/m/Y') }}</td><td>{{ $s->sign_off_date?->format('d/m/Y') }}</td><td>{{ \App\Models\SeaServiceRecord::formatDuration($s->days) }}</td></tr>
+                <td>{{ $s->sign_on_date->translatedFormat('d M Y') }}</td><td>{{ $s->sign_off_date?->translatedFormat('d M Y') }}</td><td>{{ \App\Models\SeaServiceRecord::formatDuration($s->days) }}</td></tr>
         @empty <tr><td colspan="8" class="muted">-</td></tr> @endforelse
         </tbody>
     </table>
@@ -69,7 +69,7 @@
             <thead><tr><th>{{ __('Training') }}</th><th>{{ __('Tanggal') }}</th><th>{{ __('Hasil') }}</th></tr></thead>
             <tbody>
             @foreach ($crew->trainingParticipations as $t)
-                <tr><td>{{ $t->schedule->course->name }}</td><td>{{ $t->schedule->start_date->format('d/m/Y') }} - {{ $t->schedule->end_date->format('d/m/Y') }}</td><td>{{ $o::label('training_result', $t->result) }}</td></tr>
+                <tr><td>{{ $t->schedule->course->name }}</td><td>{{ $t->schedule->start_date->translatedFormat('d M Y') }} - {{ $t->schedule->end_date->translatedFormat('d M Y') }}</td><td>{{ $o::label('training_result', $t->result) }}</td></tr>
             @endforeach
             </tbody>
         </table>

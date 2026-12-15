@@ -38,6 +38,6 @@ class TrainingSchedule extends Model
 
     public function getLabelAttribute(): string
     {
-        return Options::translateValue($this->course?->name ?? '-').' · '.$this->start_date->format('d/m/Y').' · '.$this->location;
+        return Options::translateValue($this->course?->name ?? '-').' · '.$this->start_date->translatedFormat('d M Y').' · '.$this->location;
     }
 }

@@ -31,7 +31,7 @@ class EligibilityService
     ): array {
         $crew->loadMissing(['documents.documentType', 'certificates.certificateType', 'medicals']);
         $issues = [];
-        $fmt = fn ($d) => $d->format('d/m/Y');
+        $fmt = fn ($d) => $d->translatedFormat('d M Y');
 
         // 1. Status crew
         if ($crew->status === 'blacklisted') {
@@ -63,7 +63,7 @@ class EligibilityService
                 $issues[] = __('Sertifikat :value1 berlaku s/d :value2 (sebelum rencana sign off :value3).', ['value1' => __($type->name), 'value2' => $fmt($best->expiry_date), 'value3' => $fmt($signOff)]);
                 $requiredReport[] = ['name' => __($type->name), 'ok' => false, 'note' => __('s/d ').$fmt($best->expiry_date)];
             } else {
-                $requiredReport[] = ['name' => __($type->name), 'ok' => true, 'note' => $best->expiry_date ? __('s/d ').$fmt($best->expiry_date) : __('Tanpa masa berlaku')];
+                $requiredReport[] = ['name' => __($type->name), 'ok' => true, 'note' => $best->expiry_date ? __('s/d ').$fmt($best->expiry_date) : __('Seumur Hidup')];
             }
         }
 

@@ -33,6 +33,16 @@ class Applicant extends Model
         return ['birth_date' => 'date', 'applied_at' => 'date', 'interview_at' => 'datetime', 'experience_entries' => 'array'];
     }
 
+    /** Nomor identitas pelaut (HPO-00001) langsung dibuat saat pelamar diinput. */
+    protected static function booted(): void
+    {
+        static::creating(function (Applicant $applicant) {
+            if (! $applicant->crew_no) {
+                $applicant->crew_no = \App\Support\SeafarerNumber::next();
+            }
+        });
+    }
+
     public function appliedRank(): BelongsTo
     {
         return $this->belongsTo(Rank::class, 'applied_rank_id');

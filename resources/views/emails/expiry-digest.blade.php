@@ -37,7 +37,7 @@
                     <td style="padding: 6px 8px; border-bottom: 1px solid #f0f2f5;">{{ $r['crew']->rank?->code }}</td>
                     <td style="padding: 6px 8px; border-bottom: 1px solid #f0f2f5;">{{ $r['category_label'] }}: {{ $r['name'] }}</td>
                     <td style="padding: 6px 8px; border-bottom: 1px solid #f0f2f5;">{{ $r['number'] }}</td>
-                    <td style="padding: 6px 8px; border-bottom: 1px solid #f0f2f5; color: {{ $color }}; font-weight: bold;">{{ $r['expiry_date']->format('d/m/Y') }}</td>
+                    <td style="padding: 6px 8px; border-bottom: 1px solid #f0f2f5; color: {{ $color }}; font-weight: bold;">{{ $r['expiry_date']->translatedFormat('d M Y') }}</td>
                     <td style="padding: 6px 8px; border-bottom: 1px solid #f0f2f5; color: {{ $color }};">{{ $r['days'] < 0 ? __('lewat ').abs($r['days']).__(' hr') : $r['days'].__(' hr') }}</td>
                 </tr>
             @endforeach
